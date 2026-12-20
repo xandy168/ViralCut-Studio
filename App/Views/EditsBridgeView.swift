@@ -38,9 +38,18 @@ struct EditsBridgeView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("模式一：MCP 直連（推薦）")
                         .font(.headline)
-                    Text("請在 Instagram Edits › Settings › Automation 開啟 Enable Automation Server，並將 Access Token 存入本 App「設定」頁的 Keychain。")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    HStack(spacing: 8) {
+                        Text("請在 Instagram Edits › Settings › Automation 開啟 Enable Automation Server，並將 Access Token 存入本 App「設定」頁的 Keychain。")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        ExternalLinkButton(title: "下載 Edits for Mac", urlString: "https://edits.instagram.com/desktop/", tint: ViralCutPalette.orange)
+                        Button("填寫 Token") {
+                            appState.selectedSection = .settings
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                    }
 
                     HStack {
                         TextField("MCP Endpoint", text: $state.editsEndpoint)

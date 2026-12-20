@@ -54,6 +54,8 @@ struct PublishingCenterView: View {
                         }
                     }
                     Spacer()
+                    ExternalLinkButton(title: "OAuth 憑證設定", urlString: "https://console.cloud.google.com/apis/credentials", tint: ViralCutPalette.orange)
+                    ExternalLinkButton(title: "YouTube Studio", urlString: "https://studio.youtube.com/", tint: ViralCutPalette.purple)
                     if appState.connectedChannel != nil {
                         Button("登出") { Task { await signOutYouTube() } }
                             .buttonStyle(.bordered)
@@ -101,10 +103,8 @@ struct PublishingCenterView: View {
                                 Text("觀看 \(job.viewCount.formatted()) · 按讚 \(job.likeCount.formatted())")
                                     .font(.caption2.monospacedDigit())
                                     .foregroundStyle(.secondary)
-                                if let vid = job.youtubeVideoID,
-                                   let url = URL(string: "https://www.youtube.com/watch?v=\(vid)") {
-                                    Link("在 YouTube 開啟", destination: url)
-                                        .font(.caption)
+                                if let vid = job.youtubeVideoID {
+                                    ExternalLinkButton(title: "在 YouTube 開啟", urlString: "https://www.youtube.com/watch?v=\(vid)", systemImage: "play.rectangle", tint: ViralCutPalette.purple)
                                 }
                                 if let err = job.lastError {
                                     Text(err).font(.caption2).foregroundStyle(.red)

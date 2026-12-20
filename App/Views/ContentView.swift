@@ -34,6 +34,25 @@ struct CopyrightBannerView: View {
     }
 }
 
+struct ExternalLinkButton: View {
+    let title: String
+    let urlString: String
+    var systemImage: String = "arrow.up.right.square"
+    var tint: Color = ViralCutPalette.orange
+
+    var body: some View {
+        if let url = URL(string: urlString) {
+            Link(destination: url) {
+                Label(title, systemImage: systemImage)
+                    .font(.caption2.weight(.medium))
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+            .tint(tint)
+        }
+    }
+}
+
 struct ContentView: View {
     @Environment(AppState.self) private var appState
 
@@ -81,13 +100,34 @@ struct ContentView: View {
                 .padding(14)
             }
             .safeAreaInset(edge: .bottom) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("YouTube API 今日配額")
-                        .font(.caption2.bold())
-                        .foregroundStyle(.secondary)
-                    Text("搜尋 \(appState.quotaSnapshot.remainingSearchCalls)/100 · 上傳 \(appState.quotaSnapshot.remainingUploadCalls)/100")
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("YouTube API 今日配額")
+                            .font(.caption2.bold())
+                            .foregroundStyle(.secondary)
+                        Text("搜尋 \(appState.quotaSnapshot.remainingSearchCalls)/100 · 上傳 \(appState.quotaSnapshot.remainingUploadCalls)/100")
+                            .font(.caption2.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                    HStack(spacing: 6) {
+                        Button {
+                            appState.selectedSection = .settings
+                        } label: {
+                            Label("金鑰設定", systemImage: "key.fill")
+                                .font(.caption2.weight(.medium))
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                        .tint(ViralCutPalette.purple)
+
+                        Spacer()
+
+                        ExternalLinkButton(title: "官網", urlString: "https://viralcut.ymlego.com")
+                    }
+                    HStack(spacing: 6) {
+                        ExternalLinkButton(title: "GitHub", urlString: "https://github.com/xandy168/ViralCut-Studio", tint: ViralCutPalette.purple)
+                        ExternalLinkButton(title: "隱私權", urlString: "https://viralcut.ymlego.com/privacy.html", tint: .secondary)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)

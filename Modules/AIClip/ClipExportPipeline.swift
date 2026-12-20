@@ -91,7 +91,7 @@ public enum ClipTransformCalculator: Sendable {
 
 /// Exports 9:16 vertical short clips with animated Vision subject-tracking ramps,
 /// orientation-safe transforms, and styled CoreAnimation subtitles.
-public actor ClipExportPipeline {
+public struct ClipExportPipeline: Sendable {
     public init() {}
 
     public func exportVerticalClip(_ request: ClipExportRequest) async throws -> URL {

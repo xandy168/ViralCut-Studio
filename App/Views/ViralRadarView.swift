@@ -88,9 +88,22 @@ struct ViralRadarView: View {
                     Text(strat.displayName).tag(strat)
                 }
             }
-            Text(appState.selectedSchedulingStrategy.limitationSummary)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                Text(appState.selectedSchedulingStrategy.limitationSummary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                ExternalLinkButton(
+                    title: "申請 YouTube API Key",
+                    urlString: "https://console.cloud.google.com/apis/credentials",
+                    tint: ViralCutPalette.orange
+                )
+                ExternalLinkButton(
+                    title: "API 配額控制台",
+                    urlString: "https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas",
+                    tint: ViralCutPalette.purple
+                )
+            }
         }
         .padding(14)
         .background(ViralCutPalette.surface, in: RoundedRectangle(cornerRadius: 12))
@@ -105,11 +118,19 @@ struct ViralRadarView: View {
                     systemImage: "dot.radiowaves.left.and.right",
                     description: Text("請先在「設定」填入 YouTube Data API v3 Key，再點擊「搜尋上升影片」或「熱門榜」。")
                 )
-                Button("載入離線示範資料（DEMO 評分預覽）") {
-                    loadDemoCandidates()
+                HStack(spacing: 10) {
+                    Button("前往設定 API Key") {
+                        appState.selectedSection = .settings
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(ViralCutPalette.purple)
+
+                    Button("載入離線示範資料（DEMO 評分預覽）") {
+                        loadDemoCandidates()
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(ViralCutPalette.orange)
                 }
-                .buttonStyle(.bordered)
-                .tint(ViralCutPalette.orange)
             }
             .frame(maxWidth: .infinity, minHeight: 260)
         } else {
@@ -153,8 +174,7 @@ struct ViralRadarView: View {
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                             if let url = item.watchURL, !item.id.hasPrefix("demo_") {
-                                Link("開啟參考", destination: url)
-                                    .font(.caption)
+                                ExternalLinkButton(title: "開啟參考", urlString: url.absoluteString, systemImage: "play.rectangle", tint: ViralCutPalette.purple)
                             }
                         }
                     }

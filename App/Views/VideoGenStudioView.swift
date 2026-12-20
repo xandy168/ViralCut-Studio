@@ -82,12 +82,14 @@ struct VideoGenStudioView: View {
                             .foregroundStyle(ViralCutPalette.purple)
                     }
 
-                    HStack {
+                    HStack(spacing: 8) {
                         Toggle("提交後自動背景輪詢進度", isOn: $autoPollEnabled)
                             .font(.caption)
                         Spacer()
-                        Link("官方 API 文件", destination: appState.selectedGateway.documentationURL)
-                            .font(.caption)
+                        ExternalLinkButton(title: "Meta AI 申請", urlString: "https://dev.meta.ai/", tint: ViralCutPalette.orange)
+                        ExternalLinkButton(title: "fal.ai", urlString: "https://fal.ai/dashboard/keys", tint: ViralCutPalette.purple)
+                        ExternalLinkButton(title: "OpenRouter", urlString: "https://openrouter.ai/keys", tint: ViralCutPalette.purple)
+                        ExternalLinkButton(title: "官方文件", urlString: appState.selectedGateway.documentationURL.absoluteString, systemImage: "book", tint: .secondary)
                     }
 
                     HStack {

@@ -53,6 +53,8 @@ struct Spatial360StudioView: View {
                             .font(.caption.monospacedDigit())
                     }
                     Spacer()
+                    ExternalLinkButton(title: "Insta360 Studio", urlString: "https://www.insta360.com/download", tint: ViralCutPalette.purple)
+                    ExternalLinkButton(title: "YouTube 360 規範", urlString: "https://support.google.com/youtube/answer/6178631", systemImage: "book", tint: ViralCutPalette.orange)
                 }
                 .padding(14)
                 .background(ViralCutPalette.surface, in: RoundedRectangle(cornerRadius: 12))

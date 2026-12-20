@@ -64,6 +64,14 @@ struct AIClipStudioView: View {
                             }
                         }
                     }
+                    HStack(spacing: 8) {
+                        Text("自有影片下載入口：")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                        ExternalLinkButton(title: "YouTube Studio", urlString: "https://studio.youtube.com/", tint: ViralCutPalette.purple)
+                        ExternalLinkButton(title: "Twitch 創作者後台", urlString: "https://dashboard.twitch.tv/", tint: ViralCutPalette.purple)
+                        Spacer()
+                    }
                     if let notice = appState.clipExternalLinkNotice {
                         Text(notice)
                             .font(.caption)
@@ -99,9 +107,15 @@ struct AIClipStudioView: View {
                 .padding(16)
                 .background(ViralCutPalette.surface, in: RoundedRectangle(cornerRadius: 12))
 
-                Text(appState.selectedTranscriptionEngine.note)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 8) {
+                    Text(appState.selectedTranscriptionEngine.note)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    if appState.selectedTranscriptionEngine != .appleSpeechOnDevice {
+                        ExternalLinkButton(title: "申請 OpenAI API Key", urlString: "https://platform.openai.com/api-keys", tint: ViralCutPalette.orange)
+                    }
+                }
 
                 // Audio Energy Waveform Strip
                 if !energySamples.isEmpty {
