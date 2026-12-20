@@ -38,6 +38,11 @@ let package = Package(
             path: "Tests/Insta360Tests"
         ),
         .testTarget(
+            name: "ViralCutAIClipTests",
+            dependencies: ["ViralCutAIClip"],
+            path: "Tests/AIClipTests"
+        ),
+        .testTarget(
             name: "ViralCutModuleIntegrationTests",
             dependencies: ["ViralCutVideoGen", "ViralCutEditsBridge", "ViralCutCore"],
             path: "Tests/ModuleIntegrationTests"

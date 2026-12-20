@@ -74,6 +74,33 @@ public actor MuseVideo2Client: VideoGenerationProviding {
         return try decodeJob(from: data)
     }
 
+    /// Polls a Muse Video 2 job until `completed` or `failed`, respecting cancellation and 429 backoff.
+    public func waitForCompletion(
+        id: String,
+        pollIntervalSeconds: Double = 12.0,
+        maxAttempts: Int = 30,
+        onUpdate: @Sendable (VideoGenerationJob) async -> Void = { _ in }
+    ) async throws -> VideoGenerationJob {
+        var backoff = max(3.0, pollIntervalSeconds)
+        for _ in 0..<maxAttempts {
+            try Task.checkCancellation()
+            do {
+                let job = try await pollJob(id: id)
+                await onUpdate(job)
+                switch job.status {
+                case .completed, .failed:
+                    return job
+                case .queued, .inProgress:
+                    backoff = max(3.0, pollIntervalSeconds)
+                }
+            } catch ViralCutError.httpError(let code, _) where code == 429 || code == 503 {
+                backoff = min(backoff * 1.6, 45.0)
+            }
+            try await Task.sleep(nanoseconds: UInt64(backoff * 1_000_000_000))
+        }
+        throw ViralCutError.invalidInput("輪詢逾時：任務 \(id) 仍在渲染中，您稍後可點擊「更新狀態」查詢結果（任務不會被取消）。")
+    }
+
     public func downloadVideo(id: String, to destinationURL: URL) async throws -> URL {
         let key = try await requireAPIKey()
         var req = URLRequest(url: baseURL.appendingPathComponent("videos/\(id)/content"))

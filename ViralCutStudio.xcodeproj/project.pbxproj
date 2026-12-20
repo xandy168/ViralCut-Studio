@@ -1013,6 +1013,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9ADFAE6810823693FB431798,
 				96F71BE17B33C35336ACAB84,
 				6E0CFD6B18956B276B67014F,
 				C04827EA9CBC93E134CFF6B4,
@@ -1063,6 +1064,12 @@
 		71CA50ED9CEA444A1264B2F4 /* MuseVideo2Client.swift */ = {
 			isa = PBXBuildFile;
 			fileRef = A7009A740ADB26CD354736C5;
+		};
+		72CFCD2D5C7F08244D87A562 /* AIClipCoreTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AIClipCoreTests.swift;
+			sourceTree = "<group>";
 		};
 		731484C7C85CD8F7E5EB4DF2 /* KeychainStore.swift */ = {
 			isa = PBXBuildFile;
@@ -1358,6 +1365,12 @@
 			remoteGlobalIDString = 3B08A9F44D166486941075CE;
 			remoteInfo = ViralCutPublishing;
 		};
+		9870E56CBD52DE4585332601 /* AudioEnergyAnalyzer.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AudioEnergyAnalyzer.swift;
+			sourceTree = "<group>";
+		};
 		988E2229B8BEDE03FFC5ED65 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 3B08A9F44D166486941075CE;
@@ -1383,6 +1396,7 @@
 		99C03026C38931D6EA2B5E16 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				EB52316175B1F612FD10AB5A,
 				E04F7FDD881D228A3FFD3D3F,
 				E383B0E6322B0B70EDD01B9D,
 				370113A5067800D319FFB11F,
@@ -1427,6 +1441,10 @@
 			lastKnownFileType = sourcecode.swift;
 			path = ReframeTimeline.swift;
 			sourceTree = "<group>";
+		};
+		9ADFAE6810823693FB431798 /* AIClipCoreTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 72CFCD2D5C7F08244D87A562;
 		};
 		9B339FE2351A7E14FF9E3CC7 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1802,6 +1820,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ED4010828809173D55BEE45D,
 				1B910A92819847D014D27C9F,
 				A756807682D5C14174147318,
 				E083D6CCEDB881FACD7FBC8C,
@@ -2044,6 +2063,7 @@
 		E6C96C88B22C3CB0B0915FA2 /* AIClip */ = {
 			isa = PBXGroup;
 			children = (
+				9870E56CBD52DE4585332601,
 				084CE45F520E22F4411D1D6E,
 				10DE678938AD483565C71D67,
 				16C174BA7408A18A1AF519EF,
@@ -2070,11 +2090,23 @@
 			path = ReframeTimelineTests.swift;
 			sourceTree = "<group>";
 		};
+		EB52316175B1F612FD10AB5A /* AIClipTests */ = {
+			isa = PBXGroup;
+			children = (
+				72CFCD2D5C7F08244D87A562,
+			);
+			path = AIClipTests;
+			sourceTree = "<group>";
+		};
 		ED2C024C2E1396B7F9F5E273 /* project.yml */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.yaml;
 			path = project.yml;
 			sourceTree = "<group>";
+		};
+		ED4010828809173D55BEE45D /* AudioEnergyAnalyzer.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 9870E56CBD52DE4585332601;
 		};
 		EEB36DC6C88D03A8E36E5EEA /* Resources */ = {
 			isa = PBXGroup;

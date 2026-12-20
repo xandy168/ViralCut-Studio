@@ -3,11 +3,15 @@ import UniformTypeIdentifiers
 import CoreMedia
 import ViralCutCore
 import ViralCutAIClip
+import ViralCutEditsBridge
 
 struct AIClipStudioView: View {
     @Environment(AppState.self) private var appState
     @State private var showFileImporter = false
     @State private var statusText = ""
+    @State private var energySamples: [AudioEnergySample] = []
+    @State private var showTranscriptEditor = false
+    @State private var lastExportedURL: URL?
 
     var body: some View {
         @Bindable var state = appState
@@ -17,7 +21,7 @@ struct AIClipStudioView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("AI 精華剪輯 · AI Clip Studio")
                         .font(.largeTitle.bold())
-                    Text("匯入您自有或已授權的影片，自動轉錄字幕、主體追蹤並切出 9:16 直式精華短片")
+                    Text("融合語音轉文字、AVAssetReader 音訊能量高峰與 Vision 動態主體追蹤，自動切出 9:16 精華短片")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -99,8 +103,64 @@ struct AIClipStudioView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
+                // Audio Energy Waveform Strip
+                if !energySamples.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("音訊能量波形（\(energySamples.count) 秒取樣，亮橘色為高能量候選點）")
+                            .font(.caption.bold())
+                            .foregroundStyle(.secondary)
+                        HStack(alignment: .bottom, spacing: 2) {
+                            ForEach(Array(energySamples.prefix(90).enumerated()), id: \.offset) { _, sample in
+                                RoundedRectangle(cornerRadius: 1.5)
+                                    .fill(sample.normalizedEnergy >= 0.72 ? ViralCutPalette.orange : ViralCutPalette.purple.opacity(0.7))
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: max(4, CGFloat(sample.normalizedEnergy) * 44))
+                            }
+                        }
+                        .frame(height: 46)
+                    }
+                    .padding(12)
+                    .background(ViralCutPalette.surface, in: RoundedRectangle(cornerRadius: 10))
+                }
+
+                // Editable Transcript Drawer & Subtitle Export
+                if !appState.transcriptSegments.isEmpty {
+                    DisclosureGroup("編輯逐字稿與字幕（共 \(appState.transcriptSegments.count) 句）", isExpanded: $showTranscriptEditor) {
+                        VStack(spacing: 8) {
+                            HStack {
+                                Button("匯出 SRT") { saveSubtitleFile(format: .srt) }
+                                Button("匯出 WebVTT") { saveSubtitleFile(format: .vtt) }
+                                Spacer()
+                            }
+                            ForEach($state.transcriptSegments) { $seg in
+                                HStack(spacing: 8) {
+                                    Text("\(String(format: "%.1f", seg.startTime))s")
+                                        .font(.caption2.monospacedDigit())
+                                        .foregroundStyle(.secondary)
+                                        .frame(width: 48, alignment: .trailing)
+                                    TextField("字幕內容", text: $seg.text)
+                                        .textFieldStyle(.roundedBorder)
+                                }
+                            }
+                        }
+                        .padding(.top, 8)
+                    }
+                    .padding(14)
+                    .background(ViralCutPalette.surface, in: RoundedRectangle(cornerRadius: 12))
+                }
+
                 if !statusText.isEmpty {
-                    Text(statusText).font(.caption).foregroundStyle(ViralCutPalette.purple)
+                    HStack {
+                        Text(statusText).font(.caption).foregroundStyle(ViralCutPalette.purple)
+                        Spacer()
+                        if let exported = lastExportedURL {
+                            Button("送至 Edits 素材包") {
+                                sendToEdits(exported)
+                            }
+                            .font(.caption)
+                            .buttonStyle(.bordered)
+                        }
+                    }
                 }
 
                 // Highlight clip cards
@@ -114,9 +174,15 @@ struct AIClipStudioView: View {
                                 .font(.headline.monospacedDigit())
                                 .foregroundStyle(ViralCutPalette.brandGradient)
                         }
-                        Text("\(String(format: "%.1f", clip.startTime))s – \(String(format: "%.1f", clip.endTime))s（\(Int(clip.duration)) 秒） · \(clip.hookReason)")
+                        Text("\(String(format: "%.1f", clip.startTime))s – \(String(format: "%.1f", clip.endTime))s（\(Int(clip.duration)) 秒） · 能量 \(Int(clip.audioEnergyScore))% · \(clip.hookReason)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        TextField("Hashtags（以空格分隔）", text: Binding(
+                            get: { clip.hashtagsLine },
+                            set: { clip.hashtagsLine = $0 }
+                        ))
+                        .textFieldStyle(.roundedBorder)
+                        .font(.caption)
                         Text(clip.transcriptPreview)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -154,6 +220,7 @@ struct AIClipStudioView: View {
             Task {
                 do {
                     appState.importedClipAsset = try await VideoImportService.inspectLocalVideo(url: url)
+                    energySamples = []
                     statusText = "已匯入：\(url.lastPathComponent)"
                 } catch {
                     statusText = error.localizedDescription
@@ -164,18 +231,38 @@ struct AIClipStudioView: View {
 
     private func runAnalysis() async {
         guard let asset = appState.importedClipAsset else { return }
-        statusText = "正在執行語音轉文字與精華分數偵測⋯"
+        statusText = "正在分析音訊能量波形、語音轉文字與爆紅精華區間⋯"
         do {
-            let segs = try await appState.transcriptionService.transcribe(
+            async let energyTask = try? AudioEnergyAnalyzer.analyzeEnergyProfile(url: asset.url)
+            async let segsTask = appState.transcriptionService.transcribe(
                 videoURL: asset.url,
                 engine: appState.selectedTranscriptionEngine
             )
+            let (profileOpt, segs) = try await (energyTask, segsTask)
+            let profile = profileOpt ?? []
+            energySamples = profile
             appState.transcriptSegments = segs
             appState.highlightSuggestions = HighlightAnalyzer.detectHighlights(
                 from: segs,
-                totalDuration: asset.durationSeconds
+                totalDuration: asset.durationSeconds,
+                energyProfile: profile
             )
-            statusText = "完成！共切出 \(appState.highlightSuggestions.count) 支候選 9:16 精華短片。"
+            statusText = "分析完成！偵測 \(profile.count) 秒音訊能量、\(segs.count) 句字幕與 \(appState.highlightSuggestions.count) 支精華短片。"
+        } catch {
+            statusText = error.localizedDescription
+        }
+    }
+
+    private func saveSubtitleFile(format: CaptionExportFormat) {
+        do {
+            let movies = FileManager.default.urls(for: .moviesDirectory, in: .userDomainMask).first!
+            let ext = format == .srt ? "srt" : "vtt"
+            let url = movies.appendingPathComponent("ViralCut-Captions-\(Int(Date().timeIntervalSince1970)).\(ext)")
+            let content = format == .srt
+                ? CaptionExporter.exportSRT(segments: appState.transcriptSegments)
+                : CaptionExporter.exportVTT(segments: appState.transcriptSegments)
+            try content.write(to: url, atomically: true, encoding: .utf8)
+            statusText = "已匯出字幕檔：\(url.path)"
         } catch {
             statusText = error.localizedDescription
         }
@@ -183,7 +270,7 @@ struct AIClipStudioView: View {
 
     private func exportClip(_ clip: HighlightClipSuggestion) async {
         guard let asset = appState.importedClipAsset else { return }
-        statusText = "正在進行主體追蹤並匯出 \(appState.selectedExportResolution.rawValue) 短片⋯"
+        statusText = "正在進行 Vision 主體追蹤並以動態構圖匯出 \(appState.selectedExportResolution.rawValue) 短片⋯"
         do {
             let range = CMTimeRange(
                 start: CMTime(seconds: clip.startTime, preferredTimescale: 600),
@@ -205,6 +292,7 @@ struct AIClipStudioView: View {
                     trackingKeyframes: keyframes
                 )
             )
+            lastExportedURL = exported
             let job = PublishJob(
                 fileURL: exported,
                 title: clip.title,
@@ -214,6 +302,21 @@ struct AIClipStudioView: View {
             )
             appState.publishJobs = try await appState.publishingCoordinator.enqueue(job)
             statusText = "匯出完成並已加入發布中心：\(exported.lastPathComponent)"
+        } catch {
+            statusText = error.localizedDescription
+        }
+    }
+
+    private func sendToEdits(_ clipURL: URL) {
+        do {
+            let srt = CaptionExporter.exportSRT(segments: appState.transcriptSegments)
+            let pkg = try EditsPackageExporter.exportPackage(
+                projectName: "Clip-\(clipURL.deletingPathExtension().lastPathComponent)",
+                clipURLs: [clipURL],
+                srtContent: srt
+            )
+            EditsPackageExporter.revealInFinderAndOpenEdits(packageURL: pkg)
+            statusText = "已建立 Edits 素材包：\(pkg.path)"
         } catch {
             statusText = error.localizedDescription
         }

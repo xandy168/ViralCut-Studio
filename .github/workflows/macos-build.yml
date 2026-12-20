@@ -1,0 +1,43 @@
+name: macOS Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Xcode Build & Unit Tests (macOS 15)
+    runs-on: macos-15
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Build ViralCutStudio (Debug, unsigned CI check)
+        run: |
+          xcodebuild \
+            -project ViralCutStudio.xcodeproj \
+            -scheme ViralCutStudio \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Run ViralCutStudioTests
+        run: |
+          xcodebuild \
+            -project ViralCutStudio.xcodeproj \
+            -scheme ViralCutStudio \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            test

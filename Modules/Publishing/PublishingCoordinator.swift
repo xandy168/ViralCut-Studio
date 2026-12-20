@@ -24,6 +24,23 @@ public actor PublishingCoordinator {
         return jobs
     }
 
+    public func updateJob(_ updated: PublishJob) async throws -> [PublishJob] {
+        var jobs = await store.loadJobs()
+        guard let idx = jobs.firstIndex(where: { $0.id == updated.id }) else {
+            return jobs
+        }
+        jobs[idx] = updated
+        try await store.saveJobs(jobs)
+        return jobs.sorted { $0.createdAt > $1.createdAt }
+    }
+
+    public func deleteJob(id: UUID) async throws -> [PublishJob] {
+        var jobs = await store.loadJobs()
+        jobs.removeAll { $0.id == id }
+        try await store.saveJobs(jobs)
+        return jobs.sorted { $0.createdAt > $1.createdAt }
+    }
+
     public func publishJob(
         id: UUID,
         accessToken: String,

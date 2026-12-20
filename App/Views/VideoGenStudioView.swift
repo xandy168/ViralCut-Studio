@@ -10,8 +10,12 @@ struct VideoGenStudioView: View {
     @State private var durationSeconds = 8
     @State private var ratio: VideoAspectRatio = .vertical9x16
     @State private var referenceImageURL: URL?
+    @State private var previousVideoID = ""
+    @State private var referenceVideoID = ""
+    @State private var autoPollEnabled = true
     @State private var showImagePicker = false
     @State private var statusMessage = ""
+    @State private var pollingTasks: [String: Task<Void, Never>] = [:]
 
     var body: some View {
         @Bindable var state = appState
@@ -21,7 +25,7 @@ struct VideoGenStudioView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("AI 生成影片 · Muse Video 2")
                         .font(.largeTitle.bold())
-                    Text("已查證 Meta Model API（2026/12 官方公開）：POST /v1/videos · 模型 muse-video-2.0 · 4–30 秒含同步音訊")
+                    Text("官方 Meta Model API（POST /v1/videos · muse-video-2.0 · 4–30 秒含同步音訊 · 支援自動輪詢與鏡頭續接）")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -64,10 +68,26 @@ struct VideoGenStudioView: View {
                         }
                     }
 
-                    if let ref = referenceImageURL {
+                    if mode == .continueShot {
+                        TextField("上一鏡頭 video_id（例如：video_abc123）", text: $previousVideoID)
+                            .textFieldStyle(.roundedBorder)
+                    } else if mode == .editVideo {
+                        TextField("欲編輯的 video_id（Prompt 中以 @Video1 引用）", text: $referenceVideoID)
+                            .textFieldStyle(.roundedBorder)
+                    }
+
+                    if let ref = referenceImageURL, mode == .imageToVideo {
                         Text("已附加參考圖：\(ref.lastPathComponent)（可在 Prompt 中使用 @Image1 引用）")
                             .font(.caption)
                             .foregroundStyle(ViralCutPalette.purple)
+                    }
+
+                    HStack {
+                        Toggle("提交後自動背景輪詢進度", isOn: $autoPollEnabled)
+                            .font(.caption)
+                        Spacer()
+                        Link("官方 API 文件", destination: appState.selectedGateway.documentationURL)
+                            .font(.caption)
                     }
 
                     HStack {
@@ -78,11 +98,17 @@ struct VideoGenStudioView: View {
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(ViralCutPalette.purple)
+                        .disabled(prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
-                        Spacer()
-                        Link("官方 API 文件", destination: appState.selectedGateway.documentationURL)
-                            .font(.caption)
+                        if !pollingTasks.isEmpty {
+                            Button("停止自動輪詢") {
+                                pollingTasks.values.forEach { $0.cancel() }
+                                pollingTasks.removeAll()
+                            }
+                            .buttonStyle(.bordered)
+                        }
                     }
+
                     if !statusMessage.isEmpty {
                         Text(statusMessage).font(.caption).foregroundStyle(ViralCutPalette.orange)
                     }
@@ -93,14 +119,31 @@ struct VideoGenStudioView: View {
                 // Job queue
                 ForEach(appState.videoGenJobs) { job in
                     HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("\(job.id) · \(job.model)")
-                                .font(.headline.monospaced())
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack {
+                                Text("\(job.id) · \(job.model)")
+                                    .font(.headline.monospaced())
+                                if job.status == .queued || job.status == .inProgress {
+                                    ProgressView().controlSize(.mini)
+                                }
+                            }
                             Text("狀態：\(job.status.rawValue) · 進度：\(job.progress)% · 尺寸：\(job.size ?? "-")")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
+                            if let err = job.errorMessage {
+                                Text("失敗原因：\(err)\(job.retryable == true ? "（可重試）" : "")")
+                                    .font(.caption2)
+                                    .foregroundStyle(.red)
+                            }
                         }
                         Spacer()
+                        Button("設為續接來源") {
+                            previousVideoID = job.id
+                            mode = .continueShot
+                        }
+                        .font(.caption)
+                        .disabled(job.status != .completed)
+
                         Button("更新狀態") {
                             Task { await refreshJob(id: job.id) }
                         }
@@ -121,6 +164,10 @@ struct VideoGenStudioView: View {
         .fileImporter(isPresented: $showImagePicker, allowedContentTypes: [.png, .jpeg]) { result in
             if case .success(let url) = result { referenceImageURL = url }
         }
+        .onDisappear {
+            pollingTasks.values.forEach { $0.cancel() }
+            pollingTasks.removeAll()
+        }
     }
 
     private func submitGeneration() async {
@@ -129,19 +176,65 @@ struct VideoGenStudioView: View {
             if let refURL = referenceImageURL, mode == .imageToVideo {
                 refs = [try MuseVideo2Client.encodeImageFileAsDataURL(refURL)]
             }
+            let prevID = mode == .continueShot ? previousVideoID.trimmingCharacters(in: .whitespacesAndNewlines) : nil
+            let refVideos = (mode == .editVideo && !referenceVideoID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                ? [referenceVideoID.trimmingCharacters(in: .whitespacesAndNewlines)]
+                : []
+
             let job = try await appState.museVideoClient.createJob(
                 VideoGenerationRequest(
                     mode: mode,
                     prompt: prompt,
                     durationSeconds: durationSeconds,
                     ratio: ratio,
-                    referenceImageDataURLs: refs
+                    referenceImageDataURLs: refs,
+                    previousVideoID: prevID,
+                    referenceVideoIDs: refVideos
                 )
             )
             appState.videoGenJobs.insert(job, at: 0)
             statusMessage = "已送出任務 \(job.id)（通常需 1–4 分鐘完成渲染）。"
+
+            if autoPollEnabled {
+                startPolling(jobID: job.id)
+            }
         } catch {
             statusMessage = error.localizedDescription
+        }
+    }
+
+    private func startPolling(jobID: String) {
+        pollingTasks[jobID]?.cancel()
+        pollingTasks[jobID] = Task {
+            do {
+                let finalJob = try await appState.museVideoClient.waitForCompletion(
+                    id: jobID,
+                    pollIntervalSeconds: 12.0,
+                    onUpdate: { updated in
+                        await MainActor.run {
+                            if let idx = appState.videoGenJobs.firstIndex(where: { $0.id == updated.id }) {
+                                appState.videoGenJobs[idx] = updated
+                            }
+                        }
+                    }
+                )
+                await MainActor.run {
+                    if let idx = appState.videoGenJobs.firstIndex(where: { $0.id == finalJob.id }) {
+                        appState.videoGenJobs[idx] = finalJob
+                    }
+                    statusMessage = finalJob.status == .completed
+                        ? "任務 \(finalJob.id) 渲染完成！可立即下載並送入 AI 精華剪輯。"
+                        : "任務 \(finalJob.id) 失敗：\(finalJob.errorMessage ?? "未知錯誤")"
+                    pollingTasks.removeValue(forKey: jobID)
+                }
+            } catch {
+                await MainActor.run {
+                    if !(error is CancellationError) {
+                        statusMessage = error.localizedDescription
+                    }
+                    pollingTasks.removeValue(forKey: jobID)
+                }
+            }
         }
     }
 

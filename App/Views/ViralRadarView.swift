@@ -99,11 +99,18 @@ struct ViralRadarView: View {
     @ViewBuilder
     private var candidatesList: some View {
         if appState.trendingCandidates.isEmpty {
-            ContentUnavailableView(
-                "尚未載入爆款分析資料",
-                systemImage: "dot.radiowaves.left.and.right",
-                description: Text("請先在「設定」填入 YouTube Data API v3 Key，再點擊「搜尋上升影片」或「熱門榜」。")
-            )
+            VStack(spacing: 14) {
+                ContentUnavailableView(
+                    "尚未載入爆款分析資料",
+                    systemImage: "dot.radiowaves.left.and.right",
+                    description: Text("請先在「設定」填入 YouTube Data API v3 Key，再點擊「搜尋上升影片」或「熱門榜」。")
+                )
+                Button("載入離線示範資料（DEMO 評分預覽）") {
+                    loadDemoCandidates()
+                }
+                .buttonStyle(.bordered)
+                .tint(ViralCutPalette.orange)
+            }
             .frame(maxWidth: .infinity, minHeight: 260)
         } else {
             LazyVStack(spacing: 12) {
@@ -115,9 +122,19 @@ struct ViralRadarView: View {
                             .frame(width: 40)
 
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(item.title)
-                                .font(.headline)
-                                .lineLimit(2)
+                            HStack(spacing: 6) {
+                                if item.id.hasPrefix("demo_") {
+                                    Text("DEMO")
+                                        .font(.caption2.bold())
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 2)
+                                        .background(ViralCutPalette.orange.opacity(0.25), in: Capsule())
+                                        .foregroundStyle(ViralCutPalette.orange)
+                                }
+                                Text(item.title)
+                                    .font(.headline)
+                                    .lineLimit(2)
+                            }
                             Text("\(item.channelTitle) · 觀看 \(item.viewCount.formatted()) · 按讚 \(item.likeCount.formatted()) · 留言 \(item.commentCount.formatted())")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -135,7 +152,7 @@ struct ViralRadarView: View {
                             Text("爆款分數")
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
-                            if let url = item.watchURL {
+                            if let url = item.watchURL, !item.id.hasPrefix("demo_") {
                                 Link("開啟參考", destination: url)
                                     .font(.caption)
                             }
@@ -146,5 +163,36 @@ struct ViralRadarView: View {
                 }
             }
         }
+    }
+
+    private func loadDemoCandidates() {
+        let now = Date()
+        let samples: [(String, String, String, TimeInterval, Int, Int, Int, Int)] = [
+            ("demo_1", "［示範］3 分鐘學會 AI 短影音自動上字幕與主體追蹤", "ViralCut Lab", -3600 * 3, 185_000, 14_800, 2_100, 58),
+            ("demo_2", "［示範］Insta360 8K 全景夜景實拍｜正確注入 YouTube 360 Metadata", "360 Creator TW", -3600 * 8, 92_000, 6_400, 920, 185),
+            ("demo_3", "［示範］Muse Video 2 鏡頭續接測試：一段 Prompt 拍出電影感", "AI Filmmaker", -3600 * 19, 64_000, 3_800, 410, 42)
+        ]
+        let candidates = samples.map { id, title, ch, offset, views, likes, comments, dur in
+            let pub = now.addingTimeInterval(offset)
+            let breakdown = ViralityScorer.score(
+                ViralityMetricsInput(viewCount: views, likeCount: likes, commentCount: comments, publishedAt: pub),
+                now: now
+            )
+            return ViralVideoCandidate(
+                id: id,
+                title: title,
+                channelTitle: ch,
+                thumbnailURL: nil,
+                publishedAt: pub,
+                viewCount: views,
+                likeCount: likes,
+                commentCount: comments,
+                durationSeconds: dur,
+                regionCode: appState.regionCode,
+                breakdown: breakdown
+            )
+        }
+        appState.trendingCandidates = ViralityScorer.rank(candidates)
+        appState.globalBannerMessage = "已載入 DEMO 示範分析資料（非真實 YouTube API 回應）。"
     }
 }
