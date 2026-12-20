@@ -1,9 +1,9 @@
 # Xcode
 build/
 DerivedData/
-*.xcodeproj/
 *.xcworkspace/
 *.xcuserdata/
+xcuserdata/
 *.moved-aside
 *.ipa
 *.dSYM.zip

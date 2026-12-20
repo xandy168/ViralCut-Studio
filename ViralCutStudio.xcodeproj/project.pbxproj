@@ -1,0 +1,2280 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		026D7B58181F1F01FEC00CA5 /* SettingsView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SettingsView.swift;
+			sourceTree = "<group>";
+		};
+		02DB90D6CFDC80F6E0809143 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.aiclip;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		03DF59FD946E1FC4C41DA565 /* com.ymlego.viralcut.hourly.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = com.ymlego.viralcut.hourly.plist;
+			sourceTree = "<group>";
+		};
+		03E6BEA751564D5EC4984440 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD589501EFEBA2B2853C920;
+			remoteInfo = ViralCutCore;
+		};
+		04E1676AB8FDF5907E069031 /* SubjectTracker.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SubjectTracker.swift;
+			sourceTree = "<group>";
+		};
+		06120B0E0E0491900AE9923E /* AIClipStudioView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AIClipStudioView.swift;
+			sourceTree = "<group>";
+		};
+		07609491608A3DCC0313197C /* ViralCutStudioApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ViralCutStudioApp.swift;
+			sourceTree = "<group>";
+		};
+		07FE822F11BC15FF86464997 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD589501EFEBA2B2853C920;
+			remoteInfo = ViralCutCore;
+		};
+		084CE45F520E22F4411D1D6E /* CaptionExporter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CaptionExporter.swift;
+			sourceTree = "<group>";
+		};
+		0A25B0D44B82EBFDC846F8DD /* ViralCutYouTube.framework in Embed Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = F6BC60FF1A8B7191E6A0055B;
+			settings = {
+				ATTRIBUTES = (
+					CodeSignOnCopy,
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		0AC5264719F60625E1BF083B /* PublishingCenterView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 993B0BF39C0CC7D35F35BCEA;
+		};
+		0B359CF1BF00DF3A5E20AD93 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0CFDD8CAF1D7D89925FE8DBC /* ViralCutStudio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BF254D8B21966234F3577F2;
+			buildPhases = (
+				FE5E75F5B2824FAA2EBCD4F6,
+				9F513A2B2949AA462071632C,
+				9C68FADF04FA9C301BD6CA4C,
+				7F597F499730ED6A0244C1A2,
+				7893DEBB62B26CAE7E40E17E,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F573B9C623F5F4B69F276791,
+				BB9E5299B00BA56E02A10384,
+				F465CC5DE575B9C7FD0AA764,
+				A2C0CFBBFE5550D2FC6E2346,
+				53608167D53047329EAC591F,
+				E6636B25A84669EF9A1AC9D9,
+				898117D7E90BF67DB14FC455,
+			);
+			name = ViralCutStudio;
+			productName = "ViralCut Studio";
+			productReference = 2817B4DE99D8D703673791E8;
+			productType = "com.apple.product-type.application";
+		};
+		0E4DE3698D65E5D0043E6B6E /* ViralCutInsta360.framework in Embed Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = DDDD71B306607EC6FC1CC4B0;
+			settings = {
+				ATTRIBUTES = (
+					CodeSignOnCopy,
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		0EF86346C70ACDF2F8D2A227 /* Build configuration list for ViralCutEditsBridge */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1B0AD984D42281E845F9A10,
+				679D1E41F5428E58F5D6E348,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0F797F6EEB6BC4307AAAAC42 /* SpatialFFmpegBridge.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SpatialFFmpegBridge.swift;
+			sourceTree = "<group>";
+		};
+		0FC0C55764A5D33EB2475B3F /* KeychainStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = KeychainStore.swift;
+			sourceTree = "<group>";
+		};
+		0FD671FD65F82BAA0B87E4E9 /* Spatial360StudioView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 5B1E71777A06043CF25C02E3;
+		};
+		10DE678938AD483565C71D67 /* ClipExportPipeline.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ClipExportPipeline.swift;
+			sourceTree = "<group>";
+		};
+		11653F312D0274515BCEEE35 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D57DB77D7D9E62851F106C64,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1228B3A01DBC7CA5B8DECB21 /* ViralCutCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+		};
+		1244769B1159AED68BBEFD70 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = A6C970D9D181475465100F2C;
+			remoteInfo = ViralCutInsta360;
+		};
+		136D1427483BC54CAB769E20 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = FA0629938500D4E9ACA4493A;
+			remoteInfo = ViralCutEditsBridge;
+		};
+		14467BDA713BAD0613F60F6E /* ViralCutEditsBridge.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = ViralCutEditsBridge.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		1630D107E35C2A20F6F07134 /* Assets.xcassets in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 76D15C709AB9F679DB0C96D0;
+		};
+		1649022BDC1A5E4BEE27B88F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD589501EFEBA2B2853C920;
+			remoteInfo = ViralCutCore;
+		};
+		16C174BA7408A18A1AF519EF /* HighlightAnalyzer.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HighlightAnalyzer.swift;
+			sourceTree = "<group>";
+		};
+		16FAB1FBD73D2144691D69ED /* HourlySchedulerTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HourlySchedulerTests.swift;
+			sourceTree = "<group>";
+		};
+		1A3BD8AD3C8B68A0223C7200 /* QuotaTrackerTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = QuotaTrackerTests.swift;
+			sourceTree = "<group>";
+		};
+		1AA03CDDFF571548E45BF78C /* IntegrationSerializationTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 2FEA74E3D3FC662EEC930161;
+		};
+		1B6C8E69F40CF34D33395F3E /* ViralCutPublishing.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = E68E6BA032A3B6037866BF6D;
+		};
+		1B910A92819847D014D27C9F /* CaptionExporter.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 084CE45F520E22F4411D1D6E;
+		};
+		1BA9110775F89F8763DF1BD1 /* VideoImportService.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = VideoImportService.swift;
+			sourceTree = "<group>";
+		};
+		1D8117AA1FFE4D5434F07093 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD589501EFEBA2B2853C920;
+			remoteInfo = ViralCutCore;
+		};
+		1D9E7594D20C2F96C5D975FB /* Insta360 */ = {
+			isa = PBXGroup;
+			children = (
+				2256EC46F44BE8515BCD89C9,
+				9A58497B4A5E842C5515C9E0,
+				0F797F6EEB6BC4307AAAAC42,
+				D138DE3AD1C042E31ED045C0,
+			);
+			path = Insta360;
+			sourceTree = "<group>";
+		};
+		1E2033083FA15E891BCC458B /* ViralCutAIClip.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = ViralCutAIClip.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		20E16BFCD62F6907A29B4030 /* ViralCutYouTube.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = F6BC60FF1A8B7191E6A0055B;
+		};
+		211D9735195B56EAD7F17A16 /* SphericalMetadataInjectorTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 4F631914F4A5DB6C0AB9B69D;
+		};
+		2256EC46F44BE8515BCD89C9 /* INSVImporter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = INSVImporter.swift;
+			sourceTree = "<group>";
+		};
+		235A64E720C5DD71F8601794 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = F8EEFA30BA5A16A6B7B17F74;
+			remoteInfo = ViralCutAIClip;
+		};
+		23D6B3601B976ABC2528D7DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 6E0AA7D722AFEA486F0BD09C;
+			remoteInfo = ViralCutYouTube;
+		};
+		274EF7AA8EAE6DB99AFD7D5C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		27A93123710F385F8735897B /* ViralCutVideoGen.framework in Embed Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = C8AF151DDA3BC943BC16459D;
+			settings = {
+				ATTRIBUTES = (
+					CodeSignOnCopy,
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		27F6964689BFD950434AF7A7 /* ViralCutCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+		};
+		2817B4DE99D8D703673791E8 /* ViralCut Studio.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "ViralCut Studio.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		29BB060A054E44B275BF0C2C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD589501EFEBA2B2853C920;
+			targetProxy = 4ADC90065CE7CB96E3AC06E6;
+		};
+		2CA0B6D61A38DA9677772FD5 /* AlternateVideoProvider.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = BA3899584720E1A3D3329A20;
+		};
+		2D21C2E26BECF4AA3A87E41E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F65956A6BD2FC831838D3089,
+				37D97C40C69B3DE50B591CEB,
+				4E64A10B67DD96CCDC5C66D6,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2DD81D836F080D410C035DC0 /* ViralCutVideoGen.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = C8AF151DDA3BC943BC16459D;
+		};
+		2F637DA98A103EB6354A4164 /* YouTube */ = {
+			isa = PBXGroup;
+			children = (
+				579B6CBA854F2CBC642FE4B2,
+				E9941290DFBD188C4CFE7753,
+				9FF4487CF04004AC400DCE58,
+			);
+			path = YouTube;
+			sourceTree = "<group>";
+		};
+		2F87FD4C9E15996BB6A6C126 /* ViralCutAIClip.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 1E2033083FA15E891BCC458B;
+		};
+		2FEA74E3D3FC662EEC930161 /* IntegrationSerializationTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = IntegrationSerializationTests.swift;
+			sourceTree = "<group>";
+		};
+		3134D82D0F3CC67C6DD9130F /* ViralCutStudio.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = ViralCutStudio.entitlements;
+			sourceTree = "<group>";
+		};
+		31B74F14D1C1C09DA7C38B3B /* ContentView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ContentView.swift;
+			sourceTree = "<group>";
+		};
+		3281202C68CC12FA301C2226 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.publishing;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		329DD0E7CBD82AA8B005003D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D206D4F434960E4A5ECC9030,
+				20E16BFCD62F6907A29B4030,
+				2F87FD4C9E15996BB6A6C126,
+				79802C5AB3E0C2F0CD0D30A1,
+				5F2107556C7C355E9BE844A1,
+				A1B2E2ACFEC8C65F7D115669,
+				1B6C8E69F40CF34D33395F3E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		334A16BB5233DEE07FF60822 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		33C37E2D7398EB247AED7181 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3FD589501EFEBA2B2853C920 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					6E0AA7D722AFEA486F0BD09C = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					F8EEFA30BA5A16A6B7B17F74 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					BA16749BF1782148A63034E6 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					FA0629938500D4E9ACA4493A = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A6C970D9D181475465100F2C = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					3B08A9F44D166486941075CE = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					0CFDD8CAF1D7D89925FE8DBC = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					9A170D903F5FD40C2CB81D93 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = E205859BF580E166AB3D6088;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hant",
+				en,
+				Base,
+			);
+			mainGroup = 4153BA00070D7BAE24A40817;
+			productRefGroup = 77EABDA232AE5553451A9861;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3FD589501EFEBA2B2853C920,
+				6E0AA7D722AFEA486F0BD09C,
+				F8EEFA30BA5A16A6B7B17F74,
+				BA16749BF1782148A63034E6,
+				FA0629938500D4E9ACA4493A,
+				A6C970D9D181475465100F2C,
+				3B08A9F44D166486941075CE,
+				0CFDD8CAF1D7D89925FE8DBC,
+				9A170D903F5FD40C2CB81D93,
+			);
+		};
+		33C845FD4F1F9DFB7295563D /* QuotaTracker.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = B19E729A14E1586DF64E2C38;
+		};
+		370113A5067800D319FFB11F /* ModuleIntegrationTests */ = {
+			isa = PBXGroup;
+			children = (
+				2FEA74E3D3FC662EEC930161,
+			);
+			path = ModuleIntegrationTests;
+			sourceTree = "<group>";
+		};
+		37D97C40C69B3DE50B591CEB /* ViralCutYouTube.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = F6BC60FF1A8B7191E6A0055B;
+		};
+		39FDD6C4DD13D200102B4425 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/ViralCutStudio.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LS_APPLICATION_CATEGORY_TYPE = "public.app-category.video";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.studio;
+				PRODUCT_MODULE_NAME = ViralCutStudio;
+				PRODUCT_NAME = "ViralCut Studio";
+				REGISTER_APP_GROUPS = NO;
+			};
+			name = Debug;
+		};
+		3B08A9F44D166486941075CE /* ViralCutPublishing */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C8B1CE4A44960DDA9CDBF60E;
+			buildPhases = (
+				C9FF0F7A6C0E8021D10F73DA,
+				2D21C2E26BECF4AA3A87E41E,
+				F25C487E6F227AD0E6A4F923,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4FFC72DBE86431D5D790BE69,
+				996E36A824F3A7C3B0A7208E,
+				612465E1DCFA9C9BC520B290,
+			);
+			name = ViralCutPublishing;
+			productName = ViralCutPublishing;
+			productReference = E68E6BA032A3B6037866BF6D;
+			productType = "com.apple.product-type.framework";
+		};
+		3B8480ABB7E2AF39FC99C3E6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A6C970D9D181475465100F2C;
+			targetProxy = ADC762CFD4CB406BDFA38C3A;
+		};
+		3EBC4E29734D4E7389036425 /* EditsPackageExporter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = EditsPackageExporter.swift;
+			sourceTree = "<group>";
+		};
+		3ED6D112C01EBED99E95FF5B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74D722757BAB21CA96952527,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3EE2B2098651436293FA04CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3F673E8C3C219615E8BD9FFC /* YouTubeAPIClient.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 579B6CBA854F2CBC642FE4B2;
+		};
+		3FD589501EFEBA2B2853C920 /* ViralCutCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E00AE198F50AC1C3A52E478F;
+			buildPhases = (
+				86B06B05CC643BCCEEA33B61,
+				4E6F0A61F4D3FA6D5CB28B03,
+				334A16BB5233DEE07FF60822,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ViralCutCore;
+			productName = ViralCutCore;
+			productReference = 4AC34E2A27662297FF45EAD9;
+			productType = "com.apple.product-type.framework";
+		};
+		4153BA00070D7BAE24A40817 /* ViralCutStudio */ = {
+			isa = PBXGroup;
+			children = (
+				808E499D23550FF1FA3F2702,
+				A70B6F3E2126447C9AE70836,
+				77EABDA232AE5553451A9861,
+				99C03026C38931D6EA2B5E16,
+				90E3C3DAF0FF1573B2E5D9EB,
+				48CE8CED862C0CBC63E01341,
+				ED2C024C2E1396B7F9F5E273,
+			);
+			sourceTree = "<group>";
+		};
+		4265D9C59823D650F3D95CAB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA16749BF1782148A63034E6;
+			targetProxy = 976D068E0E312C5DDE621436;
+		};
+		42B817303C794699FE9B8B0D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD589501EFEBA2B2853C920;
+			targetProxy = 07FE822F11BC15FF86464997;
+		};
+		4394D9834B4FC5D2238F50FA /* ReframeTimelineTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = EA336E0581DF3C44125237CF;
+		};
+		47A4FBD1E772013AE674A115 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.videogen;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		4816AB1D7C1C7702CC76E0D0 /* EditsPackageExporter.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 3EBC4E29734D4E7389036425;
+		};
+		48CE8CED862C0CBC63E01341 /* README.md */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = net.daringfireball.markdown;
+			path = README.md;
+			sourceTree = "<group>";
+		};
+		497ADE2DDC4835C7FBDBE1B1 /* PrivacyInfo.xcprivacy */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		4AC34E2A27662297FF45EAD9 /* ViralCutCore.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = ViralCutCore.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		4ADC90065CE7CB96E3AC06E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD589501EFEBA2B2853C920;
+			remoteInfo = ViralCutCore;
+		};
+		4D4DCE47578F7A8D559E1CD4 /* HourlyScheduler.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HourlyScheduler.swift;
+			sourceTree = "<group>";
+		};
+		4E183FF907F0662A7E01ACCE /* SpatialFFmpegBridge.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 0F797F6EEB6BC4307AAAAC42;
+		};
+		4E64A10B67DD96CCDC5C66D6 /* ViralCutInsta360.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = DDDD71B306607EC6FC1CC4B0;
+		};
+		4E6F0A61F4D3FA6D5CB28B03 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F631914F4A5DB6C0AB9B69D /* SphericalMetadataInjectorTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SphericalMetadataInjectorTests.swift;
+			sourceTree = "<group>";
+		};
+		4FFC72DBE86431D5D790BE69 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD589501EFEBA2B2853C920;
+			targetProxy = D03B7383B5100FD9E0F345FF;
+		};
+		50489DE30E211B0C03B11E2A /* ViralCutStudioTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = ViralCutStudioTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		518D530CACF8FC2C5AEA57E4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/ViralCutStudio.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LS_APPLICATION_CATEGORY_TYPE = "public.app-category.video";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.studio;
+				PRODUCT_MODULE_NAME = ViralCutStudio;
+				PRODUCT_NAME = "ViralCut Studio";
+				REGISTER_APP_GROUPS = NO;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5200EC2E759874599DAEEFCD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = FA0629938500D4E9ACA4493A;
+			remoteInfo = ViralCutEditsBridge;
+		};
+		530B314C4BEF7710009DAF6B /* ViralityScorerTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ViralityScorerTests.swift;
+			sourceTree = "<group>";
+		};
+		53608167D53047329EAC591F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA0629938500D4E9ACA4493A;
+			targetProxy = 5200EC2E759874599DAEEFCD;
+		};
+		54A07055F3E7D73E63C8409E /* SphericalMetadataInjector.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = D138DE3AD1C042E31ED045C0;
+		};
+		551C01FB1B999AB2231408AE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD589501EFEBA2B2853C920;
+			targetProxy = 1D8117AA1FFE4D5434F07093;
+		};
+		5588390910F3DE960FD99427 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E863CF78C1F2A899065B2164,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		55B671DD58855F316EB49803 /* TranscriptionService.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TranscriptionService.swift;
+			sourceTree = "<group>";
+		};
+		56DF33A4FA278854A0676DF8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD589501EFEBA2B2853C920;
+			targetProxy = 03E6BEA751564D5EC4984440;
+		};
+		579B6CBA854F2CBC642FE4B2 /* YouTubeAPIClient.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = YouTubeAPIClient.swift;
+			sourceTree = "<group>";
+		};
+		58033A90BA95FEAAD3105284 /* Build configuration list for ViralCutVideoGen */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47A4FBD1E772013AE674A115,
+				A9A9A150AF9EB809822C60A9,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		59535AED717B7500BCDCDE22 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = A6C970D9D181475465100F2C;
+			remoteInfo = ViralCutInsta360;
+		};
+		5A00E92C869E6767B7B3AF22 /* VideoGenerationProvider.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = E2F48F0AA4F96CFF4A42CD64;
+		};
+		5B1E71777A06043CF25C02E3 /* Spatial360StudioView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Spatial360StudioView.swift;
+			sourceTree = "<group>";
+		};
+		5B50B5F73BC266B22B3E2CF2 /* com.ymlego.viralcut.hourly.plist in Copy LaunchAgent */ = {
+			isa = PBXBuildFile;
+			fileRef = 03DF59FD946E1FC4C41DA565;
+		};
+		5BA698970BA2919FF3FE6110 /* ViralCutStudioApp.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 07609491608A3DCC0313197C;
+		};
+		5BF254D8B21966234F3577F2 /* Build configuration list for ViralCutStudio */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39FDD6C4DD13D200102B4425,
+				518D530CACF8FC2C5AEA57E4,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5D87E230B621731D3E9E47DD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FA0629938500D4E9ACA4493A;
+			targetProxy = 136D1427483BC54CAB769E20;
+		};
+		5DFC6A70E16ABDE6863A3EFC /* HourlyScheduler.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 4D4DCE47578F7A8D559E1CD4;
+		};
+		5DFFBE5FA0967934FB3D7179 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.insta360;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		5F2107556C7C355E9BE844A1 /* ViralCutEditsBridge.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 14467BDA713BAD0613F60F6E;
+		};
+		60DF778E59994E235868E4FE /* FindTrendingVideosIntent.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = FindTrendingVideosIntent.swift;
+			sourceTree = "<group>";
+		};
+		612465E1DCFA9C9BC520B290 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A6C970D9D181475465100F2C;
+			targetProxy = 1244769B1159AED68BBEFD70;
+		};
+		614C3B2893A081138DBAE5F0 /* SubjectTracker.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 04E1676AB8FDF5907E069031;
+		};
+		62818455EA06A1BD393E0C68 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD589501EFEBA2B2853C920;
+			remoteInfo = ViralCutCore;
+		};
+		628B478A304D139DE4317A89 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C4AB2610F1E1D0311A5DE8F7,
+				81F352F686431C6E1F5ABFA0,
+				4816AB1D7C1C7702CC76E0D0,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		636619F2A8DFFBA42E2CE91F /* VideoImportService.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 1BA9110775F89F8763DF1BD1;
+		};
+		63F8CBACBF135977ED485DFF /* Publishing */ = {
+			isa = PBXGroup;
+			children = (
+				6440994D892B72378D378226,
+				A82C11FA99CEE6573BDFE8EC,
+			);
+			path = Publishing;
+			sourceTree = "<group>";
+		};
+		6440994D892B72378D378226 /* PublishStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PublishStore.swift;
+			sourceTree = "<group>";
+		};
+		648A3C235D5D581540112A2B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = F8EEFA30BA5A16A6B7B17F74;
+			remoteInfo = ViralCutAIClip;
+		};
+		679D1E41F5428E58F5D6E348 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.editsbridge;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		692D076FA66D22ED4963A32A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		6BF40FF57DED61C4DA235616 /* INSVImporter.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 2256EC46F44BE8515BCD89C9;
+		};
+		6C34576A9E70F67FC9126F3C /* Models.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 85A387A02286F86412347CEC;
+		};
+		6C703804FFFB8E1ACA67E007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96F71BE17B33C35336ACAB84,
+				6E0CFD6B18956B276B67014F,
+				C04827EA9CBC93E134CFF6B4,
+				4394D9834B4FC5D2238F50FA,
+				211D9735195B56EAD7F17A16,
+				1AA03CDDFF571548E45BF78C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E0116CE836425468020284A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1228B3A01DBC7CA5B8DECB21,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E0AA7D722AFEA486F0BD09C /* ViralCutYouTube */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A7E4B00EFF0FB4375E068ED5;
+			buildPhases = (
+				733BD2874CECA040F1A1BFA8,
+				5588390910F3DE960FD99427,
+				3EE2B2098651436293FA04CC,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				551C01FB1B999AB2231408AE,
+			);
+			name = ViralCutYouTube;
+			productName = ViralCutYouTube;
+			productReference = F6BC60FF1A8B7191E6A0055B;
+			productType = "com.apple.product-type.framework";
+		};
+		6E0CFD6B18956B276B67014F /* QuotaTrackerTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 1A3BD8AD3C8B68A0223C7200;
+		};
+		6EE3062A3B248D2793D6938F /* PublishStore.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 6440994D892B72378D378226;
+		};
+		6F648D56B0C4A64792DC1554 /* CopyrightNotice.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = C9E82CC8F9166E96871E61D5;
+		};
+		71CA50ED9CEA444A1264B2F4 /* MuseVideo2Client.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = A7009A740ADB26CD354736C5;
+		};
+		731484C7C85CD8F7E5EB4DF2 /* KeychainStore.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 0FC0C55764A5D33EB2475B3F;
+		};
+		733BD2874CECA040F1A1BFA8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F673E8C3C219615E8BD9FFC,
+				FD7D5EE6C62AD8BB5A5D7AE9,
+				99E56C2C7BFE36AA9FDAC885,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		74D722757BAB21CA96952527 /* ViralCutCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+		};
+		76BB121BAE08E769AEDA79E6 /* AppState.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = B05291FFA1FB29FA5C1C184A;
+		};
+		76D15C709AB9F679DB0C96D0 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		77EABDA232AE5553451A9861 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4AC34E2A27662297FF45EAD9,
+				F6BC60FF1A8B7191E6A0055B,
+				1E2033083FA15E891BCC458B,
+				C8AF151DDA3BC943BC16459D,
+				14467BDA713BAD0613F60F6E,
+				DDDD71B306607EC6FC1CC4B0,
+				E68E6BA032A3B6037866BF6D,
+				2817B4DE99D8D703673791E8,
+				50489DE30E211B0C03B11E2A,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		77F8436D4328E6AAB1BEDDF3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.insta360;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		780FD034D8F732A3430D1D44 /* FindTrendingVideosIntent.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 60DF778E59994E235868E4FE;
+		};
+		7893DEBB62B26CAE7E40E17E /* Copy LaunchAgent */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchAgents;
+			dstSubfolderSpec = 1;
+			files = (
+				5B50B5F73BC266B22B3E2CF2,
+			);
+			name = "Copy LaunchAgent";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79802C5AB3E0C2F0CD0D30A1 /* ViralCutVideoGen.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = C8AF151DDA3BC943BC16459D;
+		};
+		7A0EC7358E750DE4B4EAC207 /* SettingsView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 026D7B58181F1F01FEC00CA5;
+		};
+		7B15F9975DF957E9C007536E /* VideoGenStudioView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = ADCAC1DC0B10638D66E93DB2;
+		};
+		7DE1148F2AEFAD04F7C6880A /* ViralCutCore.framework in Embed Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+			settings = {
+				ATTRIBUTES = (
+					CodeSignOnCopy,
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		7F597F499730ED6A0244C1A2 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				7DE1148F2AEFAD04F7C6880A,
+				0A25B0D44B82EBFDC846F8DD,
+				D739E8760149EAC81DFAE48E,
+				27A93123710F385F8735897B,
+				D22046393BB854909389876B,
+				0E4DE3698D65E5D0043E6B6E,
+				8F44AAD6C3E1799709F1106A,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		808E499D23550FF1FA3F2702 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8CF5EAE07C753188876567AB,
+				8EA5A8927806EAF0145512AD,
+				EEB36DC6C88D03A8E36E5EEA,
+				AA9E8945EFF299E6243CC8C1,
+				B05291FFA1FB29FA5C1C184A,
+				991071F9173008492633CE40,
+				497ADE2DDC4835C7FBDBE1B1,
+				3134D82D0F3CC67C6DD9130F,
+				07609491608A3DCC0313197C,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		80B7B4A9EE2D9A2CD0B252D5 /* ViralCutPublishing.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = E68E6BA032A3B6037866BF6D;
+		};
+		81F352F686431C6E1F5ABFA0 /* EditsModels.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 9BE86513D78275279120641E;
+		};
+		81FCAFCBF36C1D3C44F4EAEC /* PublishingCoordinator.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = A82C11FA99CEE6573BDFE8EC;
+		};
+		84828B4A348C312982F5AECE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 6E0AA7D722AFEA486F0BD09C;
+			remoteInfo = ViralCutYouTube;
+		};
+		85A387A02286F86412347CEC /* Models.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Models.swift;
+			sourceTree = "<group>";
+		};
+		8695E2C4B90BC49B355EFBC1 /* ContentView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 31B74F14D1C1C09DA7C38B3B;
+		};
+		86B06B05CC643BCCEEA33B61 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F648D56B0C4A64792DC1554,
+				5DFC6A70E16ABDE6863A3EFC,
+				731484C7C85CD8F7E5EB4DF2,
+				6C34576A9E70F67FC9126F3C,
+				33C845FD4F1F9DFB7295563D,
+				A6F153B1B205CA5BFDF36A0D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		895B69DEA4EA92DD472C8BEA /* ViralityScorer.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ViralityScorer.swift;
+			sourceTree = "<group>";
+		};
+		898117D7E90BF67DB14FC455 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3B08A9F44D166486941075CE;
+			targetProxy = F8522F4081CF344C62A4F567;
+		};
+		8A0A46A318B7CF4DC91E36FF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = BA16749BF1782148A63034E6;
+			remoteInfo = ViralCutVideoGen;
+		};
+		8C46983D0520C02FF84D7EEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		8CF5EAE07C753188876567AB /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				60DF778E59994E235868E4FE,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		8D474DB4179EC8236F4067E1 /* Build configuration list for ViralCutAIClip */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02DB90D6CFDC80F6E0809143,
+				B4C4ED2A533E7F65FB0F75FC,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8EA5A8927806EAF0145512AD /* LaunchAgent */ = {
+			isa = PBXGroup;
+			children = (
+				03DF59FD946E1FC4C41DA565,
+			);
+			path = LaunchAgent;
+			sourceTree = "<group>";
+		};
+		8EA614CABE1AB28439761254 /* Build configuration list for ViralCutStudioTests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C46983D0520C02FF84D7EEB,
+				C1C4E10C562700C7ACA32FDC,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8F44AAD6C3E1799709F1106A /* ViralCutPublishing.framework in Embed Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = E68E6BA032A3B6037866BF6D;
+			settings = {
+				ATTRIBUTES = (
+					CodeSignOnCopy,
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		90E3C3DAF0FF1573B2E5D9EB /* Package.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Package.swift;
+			sourceTree = "<group>";
+		};
+		951F711AA91CDA39001312C3 /* ViralRadarView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ViralRadarView.swift;
+			sourceTree = "<group>";
+		};
+		96F71BE17B33C35336ACAB84 /* HourlySchedulerTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 16FAB1FBD73D2144691D69ED;
+		};
+		972A3EBD0C043B35E9BF7B50 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		976D068E0E312C5DDE621436 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = BA16749BF1782148A63034E6;
+			remoteInfo = ViralCutVideoGen;
+		};
+		97C8CB979C0BD946B02A0CB8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3B08A9F44D166486941075CE;
+			remoteInfo = ViralCutPublishing;
+		};
+		988E2229B8BEDE03FFC5ED65 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3B08A9F44D166486941075CE;
+			targetProxy = 97C8CB979C0BD946B02A0CB8;
+		};
+		991071F9173008492633CE40 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		993B0BF39C0CC7D35F35BCEA /* PublishingCenterView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PublishingCenterView.swift;
+			sourceTree = "<group>";
+		};
+		996E36A824F3A7C3B0A7208E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6E0AA7D722AFEA486F0BD09C;
+			targetProxy = 23D6B3601B976ABC2528D7DB;
+		};
+		99C03026C38931D6EA2B5E16 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				E04F7FDD881D228A3FFD3D3F,
+				E383B0E6322B0B70EDD01B9D,
+				370113A5067800D319FFB11F,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		99E56C2C7BFE36AA9FDAC885 /* YouTubeOAuthManager.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 9FF4487CF04004AC400DCE58;
+		};
+		9A170D903F5FD40C2CB81D93 /* ViralCutStudioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8EA614CABE1AB28439761254;
+			buildPhases = (
+				6C703804FFFB8E1ACA67E007,
+				329DD0E7CBD82AA8B005003D,
+				DBDD606F7F12866BEEF889A7,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9B339FE2351A7E14FF9E3CC7,
+				B3C3A789C485E4239A42B155,
+				F4C352E657D63850FA8C4B19,
+				4265D9C59823D650F3D95CAB,
+				5D87E230B621731D3E9E47DD,
+				3B8480ABB7E2AF39FC99C3E6,
+				988E2229B8BEDE03FFC5ED65,
+			);
+			name = ViralCutStudioTests;
+			productName = ViralCutStudioTests;
+			productReference = 50489DE30E211B0C03B11E2A;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9A37D486D7035DC16EB332AC /* ViralCutCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+		};
+		9A58497B4A5E842C5515C9E0 /* ReframeTimeline.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReframeTimeline.swift;
+			sourceTree = "<group>";
+		};
+		9B339FE2351A7E14FF9E3CC7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD589501EFEBA2B2853C920;
+			targetProxy = B450736E3FC16169BF981DD0;
+		};
+		9BE86513D78275279120641E /* EditsModels.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = EditsModels.swift;
+			sourceTree = "<group>";
+		};
+		9C68FADF04FA9C301BD6CA4C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1630D107E35C2A20F6F07134,
+				DC34A0A9FF5489245590989A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F513A2B2949AA462071632C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				27F6964689BFD950434AF7A7,
+				F236DFA37245163CD129A5CA,
+				B5A4A2DAD144A52BCC8BF10F,
+				2DD81D836F080D410C035DC0,
+				F5F4E11FC87569CEABBCD903,
+				B5971973BCB45421493C0189,
+				80B7B4A9EE2D9A2CD0B252D5,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9FF4487CF04004AC400DCE58 /* YouTubeOAuthManager.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = YouTubeOAuthManager.swift;
+			sourceTree = "<group>";
+		};
+		A1B2E2ACFEC8C65F7D115669 /* ViralCutInsta360.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = DDDD71B306607EC6FC1CC4B0;
+		};
+		A2C0CFBBFE5550D2FC6E2346 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA16749BF1782148A63034E6;
+			targetProxy = 8A0A46A318B7CF4DC91E36FF;
+		};
+		A30E2BA164171D3D71AA7ACF /* AIClipStudioView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 06120B0E0E0491900AE9923E;
+		};
+		A6C970D9D181475465100F2C /* ViralCutInsta360 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CC7714D7747AB9EBC2789296;
+			buildPhases = (
+				B526C7993CE68813A1F6112A,
+				6E0116CE836425468020284A,
+				FCBDC28FE0B7FCFFC717180F,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				29BB060A054E44B275BF0C2C,
+			);
+			name = ViralCutInsta360;
+			productName = ViralCutInsta360;
+			productReference = DDDD71B306607EC6FC1CC4B0;
+			productType = "com.apple.product-type.framework";
+		};
+		A6F153B1B205CA5BFDF36A0D /* ViralityScorer.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 895B69DEA4EA92DD472C8BEA;
+		};
+		A7009A740ADB26CD354736C5 /* MuseVideo2Client.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MuseVideo2Client.swift;
+			sourceTree = "<group>";
+		};
+		A70B6F3E2126447C9AE70836 /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				E6C96C88B22C3CB0B0915FA2,
+				D9CD682391B791042945D54A,
+				FE520152AD5702C1B0728357,
+				1D9E7594D20C2F96C5D975FB,
+				63F8CBACBF135977ED485DFF,
+				C9FD50ABB6ED2F7B2E19C426,
+				2F637DA98A103EB6354A4164,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		A756807682D5C14174147318 /* ClipExportPipeline.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 10DE678938AD483565C71D67;
+		};
+		A7E4B00EFF0FB4375E068ED5 /* Build configuration list for ViralCutYouTube */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD1524641F2697E8D5F077CA,
+				F5770437DE9068205D86997D,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A82C11FA99CEE6573BDFE8EC /* PublishingCoordinator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PublishingCoordinator.swift;
+			sourceTree = "<group>";
+		};
+		A9A9A150AF9EB809822C60A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.videogen;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		AA9E8945EFF299E6243CC8C1 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				06120B0E0E0491900AE9923E,
+				31B74F14D1C1C09DA7C38B3B,
+				F34C5896BD6479E50962CA3A,
+				993B0BF39C0CC7D35F35BCEA,
+				026D7B58181F1F01FEC00CA5,
+				5B1E71777A06043CF25C02E3,
+				ADCAC1DC0B10638D66E93DB2,
+				951F711AA91CDA39001312C3,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AAD988042BCF259DC6A77CDD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CA0B6D61A38DA9677772FD5,
+				71CA50ED9CEA444A1264B2F4,
+				5A00E92C869E6767B7B3AF22,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ADC762CFD4CB406BDFA38C3A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = A6C970D9D181475465100F2C;
+			remoteInfo = ViralCutInsta360;
+		};
+		ADCAC1DC0B10638D66E93DB2 /* VideoGenStudioView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = VideoGenStudioView.swift;
+			sourceTree = "<group>";
+		};
+		B05291FFA1FB29FA5C1C184A /* AppState.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppState.swift;
+			sourceTree = "<group>";
+		};
+		B19E729A14E1586DF64E2C38 /* QuotaTracker.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = QuotaTracker.swift;
+			sourceTree = "<group>";
+		};
+		B3C3A789C485E4239A42B155 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6E0AA7D722AFEA486F0BD09C;
+			targetProxy = D4F51C0155D7F12D66049F92;
+		};
+		B450736E3FC16169BF981DD0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD589501EFEBA2B2853C920;
+			remoteInfo = ViralCutCore;
+		};
+		B4A787B4246CB7BB15833814 /* ReframeTimeline.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 9A58497B4A5E842C5515C9E0;
+		};
+		B4C4ED2A533E7F65FB0F75FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.aiclip;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		B526C7993CE68813A1F6112A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6BF40FF57DED61C4DA235616,
+				B4A787B4246CB7BB15833814,
+				4E183FF907F0662A7E01ACCE,
+				54A07055F3E7D73E63C8409E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B5971973BCB45421493C0189 /* ViralCutInsta360.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = DDDD71B306607EC6FC1CC4B0;
+		};
+		B5A4A2DAD144A52BCC8BF10F /* ViralCutAIClip.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 1E2033083FA15E891BCC458B;
+		};
+		BA16749BF1782148A63034E6 /* ViralCutVideoGen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 58033A90BA95FEAAD3105284;
+			buildPhases = (
+				AAD988042BCF259DC6A77CDD,
+				11653F312D0274515BCEEE35,
+				972A3EBD0C043B35E9BF7B50,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F4DD7F0C7BE57D3F9A80A3D5,
+			);
+			name = ViralCutVideoGen;
+			productName = ViralCutVideoGen;
+			productReference = C8AF151DDA3BC943BC16459D;
+			productType = "com.apple.product-type.framework";
+		};
+		BA3899584720E1A3D3329A20 /* AlternateVideoProvider.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AlternateVideoProvider.swift;
+			sourceTree = "<group>";
+		};
+		BB9E5299B00BA56E02A10384 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6E0AA7D722AFEA486F0BD09C;
+			targetProxy = 84828B4A348C312982F5AECE;
+		};
+		BD1524641F2697E8D5F077CA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.youtube;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		C04827EA9CBC93E134CFF6B4 /* ViralityScorerTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 530B314C4BEF7710009DAF6B;
+		};
+		C1C4E10C562700C7ACA32FDC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		C4AB2610F1E1D0311A5DE8F7 /* EditsMCPClient.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = CB8ACD676BC3F0CB09C45A61;
+		};
+		C60313F79AEAF4BBFFC39334 /* ViralRadarView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 951F711AA91CDA39001312C3;
+		};
+		C8AF151DDA3BC943BC16459D /* ViralCutVideoGen.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = ViralCutVideoGen.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		C8B1CE4A44960DDA9CDBF60E /* Build configuration list for ViralCutPublishing */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC418788E5904DCEAB6A7BBF,
+				3281202C68CC12FA301C2226,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C8ED46CE44330D92F5CFD9B9 /* TranscriptionService.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 55B671DD58855F316EB49803;
+		};
+		C9E82CC8F9166E96871E61D5 /* CopyrightNotice.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CopyrightNotice.swift;
+			sourceTree = "<group>";
+		};
+		C9FD50ABB6ED2F7B2E19C426 /* VideoGen */ = {
+			isa = PBXGroup;
+			children = (
+				BA3899584720E1A3D3329A20,
+				A7009A740ADB26CD354736C5,
+				E2F48F0AA4F96CFF4A42CD64,
+			);
+			path = VideoGen;
+			sourceTree = "<group>";
+		};
+		C9FF0F7A6C0E8021D10F73DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EE3062A3B248D2793D6938F,
+				81FCAFCBF36C1D3C44F4EAEC,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA6F9DC2E3FEB94AFC455400 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B910A92819847D014D27C9F,
+				A756807682D5C14174147318,
+				E083D6CCEDB881FACD7FBC8C,
+				614C3B2893A081138DBAE5F0,
+				C8ED46CE44330D92F5CFD9B9,
+				636619F2A8DFFBA42E2CE91F,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB8ACD676BC3F0CB09C45A61 /* EditsMCPClient.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = EditsMCPClient.swift;
+			sourceTree = "<group>";
+		};
+		CC418788E5904DCEAB6A7BBF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.publishing;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		CC7714D7747AB9EBC2789296 /* Build configuration list for ViralCutInsta360 */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5DFFBE5FA0967934FB3D7179,
+				77F8436D4328E6AAB1BEDDF3,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D03B7383B5100FD9E0F345FF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD589501EFEBA2B2853C920;
+			remoteInfo = ViralCutCore;
+		};
+		D138DE3AD1C042E31ED045C0 /* SphericalMetadataInjector.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SphericalMetadataInjector.swift;
+			sourceTree = "<group>";
+		};
+		D206D4F434960E4A5ECC9030 /* ViralCutCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+		};
+		D22046393BB854909389876B /* ViralCutEditsBridge.framework in Embed Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 14467BDA713BAD0613F60F6E;
+			settings = {
+				ATTRIBUTES = (
+					CodeSignOnCopy,
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		D395F0A951EAFBD440437970 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A37D486D7035DC16EB332AC,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4F51C0155D7F12D66049F92 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 6E0AA7D722AFEA486F0BD09C;
+			remoteInfo = ViralCutYouTube;
+		};
+		D57DB77D7D9E62851F106C64 /* ViralCutCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+		};
+		D739E8760149EAC81DFAE48E /* ViralCutAIClip.framework in Embed Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 1E2033083FA15E891BCC458B;
+			settings = {
+				ATTRIBUTES = (
+					CodeSignOnCopy,
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		D9758106DA2D2440FBF6260B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.core;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		D9CD682391B791042945D54A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				C9E82CC8F9166E96871E61D5,
+				4D4DCE47578F7A8D559E1CD4,
+				0FC0C55764A5D33EB2475B3F,
+				85A387A02286F86412347CEC,
+				B19E729A14E1586DF64E2C38,
+				895B69DEA4EA92DD472C8BEA,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		DBDD606F7F12866BEEF889A7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC34A0A9FF5489245590989A /* PrivacyInfo.xcprivacy in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 497ADE2DDC4835C7FBDBE1B1;
+		};
+		DDDD71B306607EC6FC1CC4B0 /* ViralCutInsta360.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = ViralCutInsta360.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E00AE198F50AC1C3A52E478F /* Build configuration list for ViralCutCore */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9758106DA2D2440FBF6260B,
+				E16FC8DDF73BD503D9ACABC1,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E04F7FDD881D228A3FFD3D3F /* CoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				16FAB1FBD73D2144691D69ED,
+				1A3BD8AD3C8B68A0223C7200,
+				530B314C4BEF7710009DAF6B,
+			);
+			path = CoreTests;
+			sourceTree = "<group>";
+		};
+		E083D6CCEDB881FACD7FBC8C /* HighlightAnalyzer.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 16C174BA7408A18A1AF519EF;
+		};
+		E16FC8DDF73BD503D9ACABC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.core;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		E205859BF580E166AB3D6088 /* Build configuration list for PBXProject ViralCutStudio */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				692D076FA66D22ED4963A32A,
+				274EF7AA8EAE6DB99AFD7D5C,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E2F48F0AA4F96CFF4A42CD64 /* VideoGenerationProvider.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = VideoGenerationProvider.swift;
+			sourceTree = "<group>";
+		};
+		E383B0E6322B0B70EDD01B9D /* Insta360Tests */ = {
+			isa = PBXGroup;
+			children = (
+				EA336E0581DF3C44125237CF,
+				4F631914F4A5DB6C0AB9B69D,
+			);
+			path = Insta360Tests;
+			sourceTree = "<group>";
+		};
+		E6636B25A84669EF9A1AC9D9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A6C970D9D181475465100F2C;
+			targetProxy = 59535AED717B7500BCDCDE22;
+		};
+		E68E6BA032A3B6037866BF6D /* ViralCutPublishing.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = ViralCutPublishing.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		E6C96C88B22C3CB0B0915FA2 /* AIClip */ = {
+			isa = PBXGroup;
+			children = (
+				084CE45F520E22F4411D1D6E,
+				10DE678938AD483565C71D67,
+				16C174BA7408A18A1AF519EF,
+				04E1676AB8FDF5907E069031,
+				55B671DD58855F316EB49803,
+				1BA9110775F89F8763DF1BD1,
+			);
+			path = AIClip;
+			sourceTree = "<group>";
+		};
+		E863CF78C1F2A899065B2164 /* ViralCutCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+		};
+		E9941290DFBD188C4CFE7753 /* YouTubeModels.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = YouTubeModels.swift;
+			sourceTree = "<group>";
+		};
+		EA336E0581DF3C44125237CF /* ReframeTimelineTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ReframeTimelineTests.swift;
+			sourceTree = "<group>";
+		};
+		ED2C024C2E1396B7F9F5E273 /* project.yml */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.yaml;
+			path = project.yml;
+			sourceTree = "<group>";
+		};
+		EEB36DC6C88D03A8E36E5EEA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				76D15C709AB9F679DB0C96D0,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F1B0AD984D42281E845F9A10 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.editsbridge;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		F236DFA37245163CD129A5CA /* ViralCutYouTube.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = F6BC60FF1A8B7191E6A0055B;
+		};
+		F25C487E6F227AD0E6A4F923 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3289FDDFCF45CA9B7FC32A9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F34C5896BD6479E50962CA3A /* EditsBridgeView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = EditsBridgeView.swift;
+			sourceTree = "<group>";
+		};
+		F3904E025E3BCBE914F6A3F0 /* EditsBridgeView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = F34C5896BD6479E50962CA3A;
+		};
+		F465CC5DE575B9C7FD0AA764 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F8EEFA30BA5A16A6B7B17F74;
+			targetProxy = 648A3C235D5D581540112A2B;
+		};
+		F4C352E657D63850FA8C4B19 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F8EEFA30BA5A16A6B7B17F74;
+			targetProxy = 235A64E720C5DD71F8601794;
+		};
+		F4DD7F0C7BE57D3F9A80A3D5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD589501EFEBA2B2853C920;
+			targetProxy = 62818455EA06A1BD393E0C68;
+		};
+		F573B9C623F5F4B69F276791 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD589501EFEBA2B2853C920;
+			targetProxy = 1649022BDC1A5E4BEE27B88F;
+		};
+		F5770437DE9068205D86997D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ymlego.viralcut.youtube;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		F5F4E11FC87569CEABBCD903 /* ViralCutEditsBridge.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 14467BDA713BAD0613F60F6E;
+		};
+		F65956A6BD2FC831838D3089 /* ViralCutCore.framework in Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = 4AC34E2A27662297FF45EAD9;
+		};
+		F6BC60FF1A8B7191E6A0055B /* ViralCutYouTube.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = ViralCutYouTube.framework;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		F8522F4081CF344C62A4F567 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33C37E2D7398EB247AED7181;
+			proxyType = 1;
+			remoteGlobalIDString = 3B08A9F44D166486941075CE;
+			remoteInfo = ViralCutPublishing;
+		};
+		F8EEFA30BA5A16A6B7B17F74 /* ViralCutAIClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8D474DB4179EC8236F4067E1;
+			buildPhases = (
+				CA6F9DC2E3FEB94AFC455400,
+				D395F0A951EAFBD440437970,
+				0B359CF1BF00DF3A5E20AD93,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				42B817303C794699FE9B8B0D,
+			);
+			name = ViralCutAIClip;
+			productName = ViralCutAIClip;
+			productReference = 1E2033083FA15E891BCC458B;
+			productType = "com.apple.product-type.framework";
+		};
+		FA0629938500D4E9ACA4493A /* ViralCutEditsBridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0EF86346C70ACDF2F8D2A227;
+			buildPhases = (
+				628B478A304D139DE4317A89,
+				3ED6D112C01EBED99E95FF5B,
+				F3289FDDFCF45CA9B7FC32A9,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				56DF33A4FA278854A0676DF8,
+			);
+			name = ViralCutEditsBridge;
+			productName = ViralCutEditsBridge;
+			productReference = 14467BDA713BAD0613F60F6E;
+			productType = "com.apple.product-type.framework";
+		};
+		FCBDC28FE0B7FCFFC717180F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD7D5EE6C62AD8BB5A5D7AE9 /* YouTubeModels.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = E9941290DFBD188C4CFE7753;
+		};
+		FE520152AD5702C1B0728357 /* EditsBridge */ = {
+			isa = PBXGroup;
+			children = (
+				CB8ACD676BC3F0CB09C45A61,
+				9BE86513D78275279120641E,
+				3EBC4E29734D4E7389036425,
+			);
+			path = EditsBridge;
+			sourceTree = "<group>";
+		};
+		FE5E75F5B2824FAA2EBCD4F6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				76BB121BAE08E769AEDA79E6,
+				780FD034D8F732A3430D1D44,
+				A30E2BA164171D3D71AA7ACF,
+				8695E2C4B90BC49B355EFBC1,
+				F3904E025E3BCBE914F6A3F0,
+				0AC5264719F60625E1BF083B,
+				7A0EC7358E750DE4B4EAC207,
+				0FD671FD65F82BAA0B87E4E9,
+				7B15F9975DF957E9C007536E,
+				C60313F79AEAF4BBFFC39334,
+				5BA698970BA2919FF3FE6110,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+	};
+	rootObject = 33C37E2D7398EB247AED7181 /* Project object */;
+}

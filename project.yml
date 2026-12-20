@@ -143,10 +143,14 @@ targets:
     settings:
       base:
         PRODUCT_NAME: ViralCut Studio
+        PRODUCT_MODULE_NAME: ViralCutStudio
         PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.studio
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/ViralCutStudio.entitlements
         ENABLE_APP_SANDBOX: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         REGISTER_APP_GROUPS: NO

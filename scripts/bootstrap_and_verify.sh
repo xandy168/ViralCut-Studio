@@ -12,13 +12,17 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
   echo "ERROR: xcodebuild and XcodeGen require macOS (Darwin)." >&2
   exit 1
 fi
-command -v xcodegen >/dev/null || { echo "ERROR: xcodegen not found. Install via: brew install xcodegen" >&2; exit 1; }
 command -v xcodebuild >/dev/null || { echo "ERROR: xcodebuild not found. Install Xcode from the App Store." >&2; exit 1; }
 xcodebuild -version
-xcodegen --version
 
-echo "==> [2/6] Generating ViralCutStudio.xcodeproj from project.yml..."
-xcodegen generate --spec project.yml
+if [[ "${1:-}" == "--regenerate" || ! -d "$ROOT_DIR/ViralCutStudio.xcodeproj" ]]; then
+  echo "==> [2/6] Generating ViralCutStudio.xcodeproj from project.yml via XcodeGen..."
+  command -v xcodegen >/dev/null || { echo "ERROR: xcodegen not found. Install via: brew install xcodegen" >&2; exit 1; }
+  xcodegen --version
+  xcodegen generate --spec project.yml
+else
+  echo "==> [2/6] Using existing ViralCutStudio.xcodeproj (pass --regenerate to rebuild from project.yml)."
+fi
 
 echo "==> [3/6] Building all module targets (Debug, CODE_SIGNING_ALLOWED=NO for CI check)..."
 xcodebuild \
