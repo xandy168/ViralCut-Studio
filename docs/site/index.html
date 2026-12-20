@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViralCut Studio · 爆剪工坊 — AI 爆款短影音與 360 自動化工作站</title>
+  <meta name="description" content="原生 macOS 15+ Swift 6 打造的 AI 爆款短影音自動化工作站：爆款雷達、AI 精華剪輯、Muse Video 2 生成、Instagram Edits MCP 橋接、Insta360 360 Metadata 注入與 YouTube 自動發布。" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="app-icon.png" alt="ViralCut Studio Icon" />
+        <span>ViralCut Studio <span style="color:var(--muted);font-weight:500;">爆剪工坊</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">核心功能</a>
+        <a href="#preview">介面預覽</a>
+        <a href="#compliance">版權與合規</a>
+        <a href="privacy.html">隱私權政策</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <img src="app-icon.png" alt="ViralCut Studio App Icon" class="hero-icon" />
+    <div class="badge">macOS 15+ 原生 Swift 6 · Mac App Store Sandbox 就緒</div>
+    <h1>AI 爆款短影音<br /><span class="gradient-text">自動化工作站</span></h1>
+    <p>整合爆款趨勢評分、9:16 精華自動切片與字幕、Meta Muse Video 2 影片生成、Instagram Edits MCP 串接、Insta360 360° 球面 Metadata 注入與 YouTube OAuth 排程發布。</p>
+    <div class="cta-row">
+      <a href="#features" class="btn btn-primary">探索六大核心模組</a>
+      <a href="https://github.com/" class="btn btn-secondary">GitHub: ViralCut-Studio</a>
+    </div>
+  </header>
+
+  <section id="preview" class="section container">
+    <h2 class="section-title">工作站介面預覽</h2>
+    <p class="section-sub">深色專業剪輯介面，結合紫橘品牌漸層與多軌工作區，專為 macOS 創作者打造。</p>
+    <div class="preview-card">
+      <img src="ui-concept-preview.jpg" alt="ViralCut Studio UI Concept Preview" />
+      <p class="preview-caption">註：上圖為介面設計概念預覽（UI Concept Preview），正式上架前將以本機 Xcode 編譯執行後之實拍畫面（2880×1800）替換。</p>
+    </div>
+  </section>
+
+  <section id="features" class="section container">
+    <h2 class="section-title">六大模組，一條自動化創作管線</h2>
+    <p class="section-sub">以 MVVM + Swift Concurrency 嚴格並行架構拆分，所有金鑰皆由 macOS Keychain 安全保護。</p>
+    <div class="grid-3">
+      <article class="card">
+        <h3>1. 爆款雷達（Siri + 每小時排程）</h3>
+        <p>支援 App Intents 語音指令「找今天的爆款影片」，透過 YouTube Data API v3 計算觀看成長率、按讚率、留言率與新鮮度加權評分。</p>
+        <span class="pill">NSBackgroundActivityScheduler / SMAppService</span>
+      </article>
+      <article class="card">
+        <h3>2. AI 精華剪輯（9:16 直式）</h3>
+        <p>匯入您自有或授權影片，支援 Apple Speech 裝置端或 OpenAI gpt-transcribe 轉錄、Vision 主體追蹤自動構圖與 1080p/4K 字幕匯出。</p>
+        <span class="pill">AVFoundation + Vision + CoreAnimation</span>
+      </article>
+      <article class="card">
+        <h3>3. AI 生成影片（Muse Video 2）</h3>
+        <p>直連官方 Meta Model API（<code>muse-video-2.0</code>），支援文字／參考圖片生影片、續接鏡頭與片段編輯，完成後直接進入剪輯流程。</p>
+        <span class="pill">4–30 秒含同步音訊 · 可擴充 fal.ai / OpenRouter</span>
+      </article>
+      <article class="card">
+        <h3>4. Instagram Edits MCP 橋接</h3>
+        <p>支援 Edits for Mac 內建 HTTP MCP Automation Server（<code>127.0.0.1:19501/mcp</code>），自動刷新工具清單；亦提供 <code>~/Movies</code> 備援素材包。</p>
+        <span class="pill">Apple Silicon Mac 專屬自動化整合</span>
+      </article>
+      <article class="card">
+        <h3>5. Insta360 360° 剪輯與上架</h3>
+        <p>讀取 <code>.insv</code> 與 equirectangular MP4，支援 SceneKit 球面關鍵幀預覽，並以純 Swift 寫入 V1 UUID 與 V2 <code>st3d/sv3d</code> 球面 Metadata。</p>
+        <span class="pill">免內嵌外部二進位 · 符合沙盒規範</span>
+      </article>
+      <article class="card">
+        <h3>6. YouTube 發布中心</h3>
+        <p>使用 ASWebAuthenticationSession + PKCE 連接 YouTube 頻道，統一排程上傳 Shorts 與 360° 影片並追蹤觀看與按讚成效。</p>
+        <span class="pill">OAuth 2.0 + 每日配額防護</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="compliance" class="section container">
+    <div class="card" style="text-align:center; padding:36px;">
+      <h2 style="margin-top:0;">版權與 API 配額合規承諾</h2>
+      <p style="max-width:740px;margin:0 auto;">ViralCut Studio 僅處理創作者<strong>自有或已取得合法授權</strong>的影音素材。爆款搜尋結果僅供選題與數據分析參考，不提供未授權下載或搬運功能。所有 API Key 均採用 BYOK（Bring Your Own Key）並加密儲存於使用者本機 macOS Keychain。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 ViralCut Studio · 爆剪工坊（viralcut.ymlego.com）</div>
+      <div>
+        <a href="index.html">首頁</a>
+        <a href="privacy.html">隱私權政策</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

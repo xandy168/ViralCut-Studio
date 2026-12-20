@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Mac App Store Mandatory App Sandbox -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+
+	<!-- Network: Outbound for YouTube Data API, Meta Muse Video 2, OpenAI STT, and local Edits MCP (127.0.0.1) -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+
+	<!-- User-selected video/image/audio files (read/write for import & export) -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+
+	<!-- Movies folder access for Instagram Edits for Mac sandbox import compatibility -->
+	<key>com.apple.security.assets.movies.read-write</key>
+	<true/>
+
+	<!-- Hardened Runtime: Audio input only if user chooses live voiceover recording -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+
+	<!-- Security-scoped bookmarks so users can persist authorized folders (e.g. ~/Movies/ViralCut-Edits) -->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+
+	<!-- Note: Keep JIT / disable-library-validation / allow-unsigned-executable-memory FALSE for App Store -->
+</dict>
+</plist>

@@ -1,0 +1,44 @@
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+*.xcuserdata/
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Secrets & local configs (never commit!)
+*.p12
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+Secrets.xcconfig
+google-oauth-client.json
+
+# Generated media exports
+exports/
+*.mp4
+*.insv
+*.mov
+!docs/assets/*
+!docs/site/*
+
+# Python
+__pycache__/
+*.pyc
+

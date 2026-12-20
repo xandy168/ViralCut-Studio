@@ -1,0 +1,195 @@
+name: ViralCutStudio
+options:
+  bundleIdPrefix: com.ymlego.viralcut
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+  indentWidth: 4
+  tabWidth: 4
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    COMBINE_HIDPI_IMAGES: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    DEAD_CODE_STRIPPING: YES
+
+targetTemplates:
+  ModuleFramework:
+    type: framework
+    platform: macOS
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        DEFINES_MODULE: YES
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0.0"
+
+targets:
+  ViralCutCore:
+    templates: [ModuleFramework]
+    sources:
+      - path: Modules/Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.core
+
+  ViralCutYouTube:
+    templates: [ModuleFramework]
+    sources:
+      - path: Modules/YouTube
+    dependencies:
+      - target: ViralCutCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.youtube
+
+  ViralCutAIClip:
+    templates: [ModuleFramework]
+    sources:
+      - path: Modules/AIClip
+    dependencies:
+      - target: ViralCutCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.aiclip
+
+  ViralCutVideoGen:
+    templates: [ModuleFramework]
+    sources:
+      - path: Modules/VideoGen
+    dependencies:
+      - target: ViralCutCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.videogen
+
+  ViralCutEditsBridge:
+    templates: [ModuleFramework]
+    sources:
+      - path: Modules/EditsBridge
+    dependencies:
+      - target: ViralCutCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.editsbridge
+
+  ViralCutInsta360:
+    templates: [ModuleFramework]
+    sources:
+      - path: Modules/Insta360
+    dependencies:
+      - target: ViralCutCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.insta360
+
+  ViralCutPublishing:
+    templates: [ModuleFramework]
+    sources:
+      - path: Modules/Publishing
+    dependencies:
+      - target: ViralCutCore
+      - target: ViralCutYouTube
+      - target: ViralCutInsta360
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.publishing
+
+  ViralCutStudio:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - "LaunchAgent/**"
+          - "Info.plist"
+          - "ViralCutStudio.entitlements"
+      - path: App/LaunchAgent/com.ymlego.viralcut.hourly.plist
+        buildPhase:
+          copyFiles:
+            destination: wrapper
+            subpath: Contents/Library/LaunchAgents
+    dependencies:
+      - target: ViralCutCore
+        embed: true
+      - target: ViralCutYouTube
+        embed: true
+      - target: ViralCutAIClip
+        embed: true
+      - target: ViralCutVideoGen
+        embed: true
+      - target: ViralCutEditsBridge
+        embed: true
+      - target: ViralCutInsta360
+        embed: true
+      - target: ViralCutPublishing
+        embed: true
+    info:
+      path: App/Info.plist
+    entitlements:
+      path: App/ViralCutStudio.entitlements
+    settings:
+      base:
+        PRODUCT_NAME: ViralCut Studio
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.studio
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/ViralCutStudio.entitlements
+        ENABLE_APP_SANDBOX: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        REGISTER_APP_GROUPS: NO
+        LS_APPLICATION_CATEGORY_TYPE: public.app-category.video
+      configs:
+        Release:
+          VALIDATE_PRODUCT: YES
+
+  ViralCutStudioTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ViralCutCore
+      - target: ViralCutYouTube
+      - target: ViralCutAIClip
+      - target: ViralCutVideoGen
+      - target: ViralCutEditsBridge
+      - target: ViralCutInsta360
+      - target: ViralCutPublishing
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ymlego.viralcut.tests
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_HARDENED_RUNTIME: YES
+
+schemes:
+  ViralCutStudio:
+    build:
+      targets:
+        ViralCutStudio: all
+        ViralCutStudioTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - ViralCutStudioTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

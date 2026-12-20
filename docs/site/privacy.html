@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私權政策 · Privacy Policy — ViralCut Studio 爆剪工坊</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="app-icon.png" alt="ViralCut Studio Icon" />
+        <span>ViralCut Studio <span style="color:var(--muted);font-weight:500;">爆剪工坊</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">返回首頁</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container policy-wrap">
+    <h1>隱私權政策（Privacy Policy）</h1>
+    <p>生效日期：2026 年 12 月 20 日 · 適用產品：ViralCut Studio（爆剪工坊）macOS App 及官網 <strong>https://viralcut.ymlego.com</strong></p>
+
+    <h2>1. 核心原則：零追蹤、無自建雲端</h2>
+    <p>ViralCut Studio 是一款以本機優先（Local-First）為設計核心的 macOS 應用。我們不設置任何第三方廣告追蹤 SDK，也不將您的影音檔案、逐字稿或 API 金鑰上傳至 ViralCut Studio 自有伺服器。</p>
+
+    <h2>2. 資料儲存與 Keychain 安全機制</h2>
+    <ul>
+      <li><strong>API 金鑰與 OAuth 權杖</strong>：YouTube Data API Key、Google OAuth Token、OpenAI API Key、Meta Model API Key 與 Instagram Edits MCP Token 僅加密儲存於您本機的 <strong>macOS Keychain</strong>。</li>
+      <li><strong>影音素材與字幕</strong>：僅在您明確透過系統檔案選取器授權存取時讀取，處理後輸出至您指定的本機資料夾（例如 <code>~/Movies</code>）。</li>
+      <li><strong>發布紀錄</strong>：儲存在 App Sandbox 專屬的本機 <code>Application Support/ViralCutStudio/</code> 目錄中。</li>
+    </ul>
+
+    <h2>3. 第三方 API 服務串接（由您自行填寫金鑰）</h2>
+    <p>當您主動啟用以下功能時，對應請求將由您的 Mac 直接發送至該官方服務，並受各平台隱私權條款規範：</p>
+    <ul>
+      <li><strong>YouTube Data API v3 / Google OAuth 2.0</strong>：用於爆款趨勢分析、上傳影片與同步觀看／按讚統計。</li>
+      <li><strong>Apple Speech 裝置端辨識</strong>：優先於本機完成語音轉文字。</li>
+      <li><strong>OpenAI Audio Transcriptions API</strong>：僅在您主動選擇 OpenAI 轉錄引擎時，將抽取之音訊送往 <code>api.openai.com</code>。</li>
+      <li><strong>Meta Model API（Muse Video 2）</strong>：僅在您主動提交生成任務時，將提示詞與參考素材送往 <code>api.meta.ai</code>。</li>
+      <li><strong>Instagram Edits for Mac MCP Server</strong>：僅連線至您本機迴路位址 <code>http://127.0.0.1:19501/mcp</code>。</li>
+    </ul>
+
+    <h2>4. 版權合規聲明</h2>
+    <p>使用者應僅匯入、剪輯與發布本人原創或已取得合法授權的影音內容，並遵守 YouTube 與 Meta 服務條款。</p>
+
+    <h2>5. English Summary</h2>
+    <p>ViralCut Studio stores all user-supplied API keys and OAuth tokens exclusively in the local macOS Keychain. We do not track users, sell data, or operate a central backend receiving your videos. Requests to YouTube, OpenAI, or Meta APIs occur directly from your Mac only when you configure your own keys and initiate an action.</p>
+
+    <h2>6. 聯絡我們</h2>
+    <p>若對本政策有任何疑問，請聯繫：<strong>privacy@ymlego.com</strong></p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 ViralCut Studio · viralcut.ymlego.com</div>
+      <div><a href="index.html">首頁</a></div>
+    </div>
+  </footer>
+</body>
+</html>
