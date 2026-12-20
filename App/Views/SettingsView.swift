@@ -17,13 +17,31 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
 
                 ForEach(CredentialKey.allCases.filter(\.isUserEditable)) { key in
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(alignment: .center, spacing: 8) {
                             Text(key.displayName).font(.subheadline.bold())
                             Spacer()
                             Text("目前：\(maskedPreviews[key] ?? "讀取中…")")
                                 .font(.caption2.monospaced())
                                 .foregroundStyle(.secondary)
+                        }
+                        HStack(alignment: .center, spacing: 8) {
+                            if let hint = key.setupHint {
+                                Text(hint)
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(2)
+                            }
+                            Spacer()
+                            ForEach(key.applicationLinks) { link in
+                                Link(destination: link.url) {
+                                    Label(link.title, systemImage: "arrow.up.right.square")
+                                        .font(.caption2.weight(.medium))
+                                }
+                                .buttonStyle(.bordered)
+                                .controlSize(.small)
+                                .tint(ViralCutPalette.orange)
+                            }
                         }
                         HStack {
                             SecureField("輸入並按儲存…", text: Binding(

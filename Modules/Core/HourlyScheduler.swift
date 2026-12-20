@@ -104,25 +104,23 @@ public final class HourlyScheduler {
 
         let scheduler = NSBackgroundActivityScheduler(identifier: Self.activityIdentifier)
         scheduler.repeats = true
-        scheduler.interval = max(interval, 900)
+        let safeInterval = max(interval, 900)
+        scheduler.interval = safeInterval
         scheduler.tolerance = 300
         scheduler.qualityOfService = .utility
 
         scheduler.schedule { [weak self] completion in
-            Task {
+            nonisolated(unsafe) let finish = completion
+            Task { @MainActor [weak self] in
                 await handler()
-                await MainActor.run {
-                    let now = Date()
-                    self?.lastRunAt = now
-                    self?.nextRunDate = now.addingTimeInterval(max(interval, 900))
-                }
-                completion(.finished)
+                self?.markCompleted(at: Date(), interval: safeInterval)
+                finish(.finished)
             }
         }
 
         self.activity = scheduler
         self.isRunning = true
-        self.nextRunDate = Date().addingTimeInterval(max(interval, 900))
+        self.nextRunDate = Date().addingTimeInterval(safeInterval)
     }
 
     public func stop() {

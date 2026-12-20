@@ -34,6 +34,69 @@ public enum CredentialKey: String, CaseIterable, Sendable, Identifiable {
             return true
         }
     }
+
+    public struct ApplicationLink: Identifiable, Sendable, Hashable {
+        public let title: String
+        public let url: URL
+        public var id: String { url.absoluteString + title }
+
+        public init(title: String, url: URL) {
+            self.title = title
+            self.url = url
+        }
+    }
+
+    public var applicationLinks: [ApplicationLink] {
+        switch self {
+        case .youtubeAPIKey:
+            return [
+                ApplicationLink(title: "申請 API Key", url: URL(string: "https://console.cloud.google.com/apis/credentials")!),
+                ApplicationLink(title: "啟用 YouTube API", url: URL(string: "https://console.cloud.google.com/apis/library/youtube.googleapis.com")!)
+            ]
+        case .youtubeOAuthClientID:
+            return [
+                ApplicationLink(title: "建立 OAuth 憑證", url: URL(string: "https://console.cloud.google.com/apis/credentials")!)
+            ]
+        case .openAIAPIKey:
+            return [
+                ApplicationLink(title: "申請 API Key", url: URL(string: "https://platform.openai.com/api-keys")!)
+            ]
+        case .metaModelAPIKey:
+            return [
+                ApplicationLink(title: "前往 Meta AI 申請", url: URL(string: "https://dev.meta.ai/")!)
+            ]
+        case .alternateVideoAPIKey:
+            return [
+                ApplicationLink(title: "fal.ai 申請", url: URL(string: "https://fal.ai/dashboard/keys")!),
+                ApplicationLink(title: "OpenRouter 申請", url: URL(string: "https://openrouter.ai/keys")!)
+            ]
+        case .editsMCPToken:
+            return [
+                ApplicationLink(title: "下載 Edits for Mac", url: URL(string: "https://edits.instagram.com/desktop/")!)
+            ]
+        case .youtubeOAuthAccessToken, .youtubeOAuthRefreshToken:
+            return []
+        }
+    }
+
+    public var setupHint: String? {
+        switch self {
+        case .youtubeAPIKey:
+            return "在 Google Cloud 建立專案 → 啟用 YouTube Data API v3 → 建立 API 金鑰。"
+        case .youtubeOAuthClientID:
+            return "建立 Desktop app OAuth 用戶端，重定向 URI：com.ymlego.viralcut:/oauth2redirect"
+        case .openAIAPIKey:
+            return "選填。預設使用免費本機 Apple Speech；僅於選擇雲端 gpt-transcribe 時需要。"
+        case .metaModelAPIKey:
+            return "選填。登入 Meta AI Developer 取得 Model API Key 以呼叫 muse-video-2.0。"
+        case .alternateVideoAPIKey:
+            return "選填。當不使用 Meta 官方直連時，可改用 fal.ai 或 OpenRouter。"
+        case .editsMCPToken:
+            return "選填（Apple Silicon Mac）。開啟 Edits › Settings › Automation › Enable Automation Server 後複製 Token。"
+        case .youtubeOAuthAccessToken, .youtubeOAuthRefreshToken:
+            return nil
+        }
+    }
 }
 
 public protocol SecretStoring: Sendable {
