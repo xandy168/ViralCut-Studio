@@ -1,6 +1,7 @@
 import XCTest
 @testable import ViralCutVideoGen
 @testable import ViralCutEditsBridge
+@testable import ViralCutYouTube
 
 final class IntegrationSerializationTests: XCTestCase {
     func testMuseVideo2PayloadMatchesOfficialJSONContract() {
@@ -37,5 +38,19 @@ final class IntegrationSerializationTests: XCTestCase {
         let result = parsed["result"] as? [String: Any]
         let tools = result?["tools"] as? [[String: Any]]
         XCTAssertEqual(tools?.first?["name"] as? String, "open_project")
+    }
+
+    func testDesktopOAuthLoopbackCallbackParsing() {
+        let okReq = "GET /oauth2redirect?state=abc123&code=4/0AY0e-g7 HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"
+        XCTAssertEqual(YouTubeOAuthManager.parseCallbackRequest(okReq, expectedState: "abc123"), .code("4/0AY0e-g7"))
+
+        let faviconReq = "GET /favicon.ico HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"
+        XCTAssertEqual(YouTubeOAuthManager.parseCallbackRequest(faviconReq, expectedState: "abc123"), .ignored)
+
+        let badState = "GET /oauth2redirect?state=wrong&code=123 HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"
+        if case .failure = YouTubeOAuthManager.parseCallbackRequest(badState, expectedState: "abc123") {
+            return
+        }
+        XCTFail("Expected state mismatch failure")
     }
 }

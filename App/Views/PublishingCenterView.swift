@@ -48,7 +48,7 @@ struct PublishingCenterView: View {
                     } else {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("尚未連接 YouTube 頻道").font(.headline)
-                            Text("請先在「設定」填入 Google OAuth Client ID（macOS Desktop），再點此授權。")
+                            Text("請先在「設定」填入 Google OAuth Client ID 與 Client Secret（Desktop app），再點此授權。")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

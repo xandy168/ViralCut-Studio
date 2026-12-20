@@ -44,7 +44,7 @@ let package = Package(
         ),
         .testTarget(
             name: "ViralCutModuleIntegrationTests",
-            dependencies: ["ViralCutVideoGen", "ViralCutEditsBridge", "ViralCutCore"],
+            dependencies: ["ViralCutVideoGen", "ViralCutEditsBridge", "ViralCutYouTube", "ViralCutCore"],
             path: "Tests/ModuleIntegrationTests"
         )
     ]

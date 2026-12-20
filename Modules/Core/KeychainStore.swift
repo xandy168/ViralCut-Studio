@@ -4,6 +4,7 @@ import Security
 public enum CredentialKey: String, CaseIterable, Sendable, Identifiable {
     case youtubeAPIKey = "youtube_api_key"
     case youtubeOAuthClientID = "youtube_oauth_client_id"
+    case youtubeOAuthClientSecret = "youtube_oauth_client_secret"
     case youtubeOAuthAccessToken = "youtube_oauth_access_token"
     case youtubeOAuthRefreshToken = "youtube_oauth_refresh_token"
     case openAIAPIKey = "openai_api_key"
@@ -16,7 +17,8 @@ public enum CredentialKey: String, CaseIterable, Sendable, Identifiable {
     public var displayName: String {
         switch self {
         case .youtubeAPIKey: return "YouTube Data API v3 Key"
-        case .youtubeOAuthClientID: return "Google OAuth Client ID (macOS Desktop)"
+        case .youtubeOAuthClientID: return "Google OAuth Client ID (Desktop app)"
+        case .youtubeOAuthClientSecret: return "Google OAuth Client Secret (Desktop app)"
         case .youtubeOAuthAccessToken: return "YouTube OAuth Access Token"
         case .youtubeOAuthRefreshToken: return "YouTube OAuth Refresh Token"
         case .openAIAPIKey: return "OpenAI API Key (語音轉文字 / gpt-transcribe)"
@@ -53,9 +55,9 @@ public enum CredentialKey: String, CaseIterable, Sendable, Identifiable {
                 ApplicationLink(title: "申請 API Key", url: URL(string: "https://console.cloud.google.com/apis/credentials")!),
                 ApplicationLink(title: "啟用 YouTube API", url: URL(string: "https://console.cloud.google.com/apis/library/youtube.googleapis.com")!)
             ]
-        case .youtubeOAuthClientID:
+        case .youtubeOAuthClientID, .youtubeOAuthClientSecret:
             return [
-                ApplicationLink(title: "建立 OAuth 憑證", url: URL(string: "https://console.cloud.google.com/apis/credentials")!)
+                ApplicationLink(title: "管理 OAuth 用戶端", url: URL(string: "https://console.cloud.google.com/auth/clients")!)
             ]
         case .openAIAPIKey:
             return [
@@ -84,7 +86,9 @@ public enum CredentialKey: String, CaseIterable, Sendable, Identifiable {
         case .youtubeAPIKey:
             return "在 Google Cloud 建立專案 → 啟用 YouTube Data API v3 → 建立 API 金鑰。"
         case .youtubeOAuthClientID:
-            return "建立 Desktop app OAuth 用戶端，重定向 URI：com.ymlego.viralcut:/oauth2redirect"
+            return "建立 Desktop app 類型用戶端；登入時自動使用本機 http://127.0.0.1 迴路重導向（PKCE）。"
+        case .youtubeOAuthClientSecret:
+            return "Google token 端點對 Desktop app 用戶端要求同時提供 Client Secret（加密存於本機 Keychain）。"
         case .openAIAPIKey:
             return "選填。預設使用免費本機 Apple Speech；僅於選擇雲端 gpt-transcribe 時需要。"
         case .metaModelAPIKey:
